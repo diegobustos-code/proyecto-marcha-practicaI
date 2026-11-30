@@ -12,7 +12,7 @@ Clasificación del riesgo de caída a partir de la marcha, con datos abiertos (P
 | 1.2 Obtención y preparación de datos | 4-5 | Dataset limpio + notebooks de EDA | ✅ Aprobado (06-11-2026) |
 | 1.3 Implementación y entrenamiento de modelos | 6-9 | Notebooks con los tres modelos entrenados (+ extensión con vida diaria) | ✅ Aprobado (06-11-2026) |
 | 1.4 Evaluación y selección del modelo | 10-11 | Tabla comparativa + informe de selección | ✅ Aprobado (06-11-2026), con los análisis complementarios de los notebooks 05b y 05c |
-| 1.5 Artículo metodológico (IEEE) | 12-14 | Borrador del paper | Borrador v6 en español e inglés, en revisión del profesor guía |
+| 1.5 Artículo metodológico (IEEE) | 12-14 | Borrador del paper | Borrador v7 en español e inglés (01-12-2026), en revisión del profesor guía |
 
 La revisión del profesor guía, Ángel Custodio (1 de noviembre de 2026), lo que se hizo con cada observación y su carta de aprobación (6 de noviembre de 2026) están en la bitácora.
 
@@ -41,7 +41,9 @@ La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instala
 | `notebooks/05_Evaluacion_y_seleccion.ipynb` | 1.4 | Junta todos los resultados, los compara con la prueba t corregida para validación cruzada, evalúa los análisis escritos al inicio del notebook y selecciona el modelo final para la Etapa 2. |
 | `notebooks/05b_Respuesta_revision.ipynb` | 1.4 (complemento) | Responde a la revisión del profesor guía sin modificar los notebooks anteriores: versiones exactas (`requirements.txt`), columna "6 Months Fall", referencia "solo velocidad", comparación en las mismas personas, modelo elegido contra el azar y contra el TUG, umbral en Hz, matriz de confusión y calibración. |
 | `notebooks/05c_Control_duracion.ipynb` | 1.4 (complemento) | Control pedido en la revisión: recorta todas las caminatas a la misma duración, recalcula las variables con las funciones del notebook 01 y repite el análisis exploratorio y los modelos principales en las mismas 50 particiones. Usa las señales limpias del notebook 01, que están en `datos/procesados/senales_limpias/`. |
+| `notebooks/05d_Revision_fl017.ipynb` | 1.5 (revisión del 30-11) | Repite los modelos de laboratorio con la frecuencia dominante de fl017 original, corregida por la regla del notebook 06 (2,61 Hz) y sin fl017, con las mismas 50 particiones. La regla de interpretación está escrita al inicio. |
 | `notebooks/06_Simulacion_trozos_8s.ipynb` | Preparación de la 2.1 | Simulación que pidió el profesor guía antes de fijar los umbrales de la Etapa 2: compara la frecuencia dominante de trozos de 8 s con la de la caminata completa, en las mismas señales limpias, y prueba la regla de errores gruesos del plan. |
+| `notebooks/07_Prueba_metronomo.ipynb` | 2.1 (exploratorio) | Resume la prueba piloto del código de video con la base pública del metrónomo, hecha antes de tener criterios escritos: errores gruesos y concordancia con la cadencia de Mobility Lab. Los resultados por caminata no se suben (licencia no declarada); el archivo va en `datos/crudos/metronomo/`. |
 
 En los notebooks 03 y 04, el parámetro `DATOS` de la configuración elige los datos de entrada: `"laboratorio"` (caminatas de 1 minuto), `"vida_diaria"` (registros de 3 días) o `"combinado"` (ambos). Los resultados de cada opción se guardan con su nombre al final (por ejemplo `metricas_modelos_vida_diaria.csv`) y no se sobrescriben.
 
@@ -280,22 +282,29 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 
 **Decisiones**
 - La comparación principal de la Etapa 2 es cámara contra IMU en la misma ventana, y el umbral de 1,93 Hz se aplica solo sobre la caminata de 1 minuto.
-- El caso de fl017 se declara como limitación en el artículo; la Etapa 1 no se reanaliza.
-- La prueba piloto con la base del metrónomo, hecha antes de tener criterios escritos, se informa como exploratoria en un notebook 07.
+- El caso de fl017 se declaraba solo como limitación. En la revisión del 30-11 el profesor guía pidió repetir los modelos con fl017 corregido o excluido: eso se hace en el notebook 05d (ver más abajo).
+- La prueba piloto con la base del metrónomo, hecha antes de tener criterios escritos, se informa como exploratoria en el notebook 07 (subido el 01-12-2026).
+
+### Revisión del profesor guía (30-11-2026) y plan aprobado
+
+- El profesor guía aprobó el plan de la Etapa 2 con ajustes. La versión 5 (01-12-2026) los incorpora: calendario con fechas reales (2.1 en diciembre de 2026, 2.2 cuando haya aprobación ética y voluntarios, probablemente en marzo de 2027), criterio de concordancia para la caminata de 1 minuto con cámara, autorización aparte para publicar los datos, Comité de Bioética Institucional de la UNAB, desviación estándar entre personas junto al ICC y conteo de correcciones fuera del rango fisiológico. Es la versión aprobada y se sube antes de medir.
+- Protocolo de preparación, versión 2: contexto para Kinesiología, seguro de accidentes y carta del lugar como pendientes, y las cinco preguntas del profesor para Kinesiología.
+- Notebook 05d (fl017): se sube sin ejecutar; los resultados se agregan cuando lo ejecute.
+- Notebook 07 (metrónomo): se sube sin ejecutar, por la misma razón.
 
 ### Semanas 12-13 · Sub-etapa 1.5: artículo
 
 **Avanzado**
-- Borrador en plantilla IEEE, en español y en inglés, hoy en la versión 6 (21-11-2026), con una sección que declara el uso de inteligencia artificial.
+- Borrador en plantilla IEEE, en español y en inglés; la versión 6 es del 21-11-2026, con una sección que declara el uso de inteligencia artificial.
 - La versión 6 incluye la limitación de fl017 y el resultado de la simulación de trozos de 8 s.
 - Queda en la carpeta del profesor guía para su revisión. Se subirá a este repositorio cuando él, que es coautor, lo apruebe.
 
+- La versión 7 (01-12-2026) responde a la revisión del 30-11: revisa a Weiss *et al.* en el original (la columna "6 Months Fall" son las caídas de los seis meses *previos*; el seguimiento prospectivo de seis meses no está en LTMM), agrega el análisis de fl017, rehace la figura 2 en tres paneles, explica en una nota por qué XGBoost aparece con 0,64 y 0,67, deja solo a Barry *et al.* como cita del TUG, cambia el título y completa autoría, financiamiento, conflictos de interés y la declaración de uso de IA. Sigue sin subirse hasta que el profesor apruebe los puntos 1 y 2 de su revisión.
+
 **Pendiente**
-- Aprobación del plan v4. Recién entonces se sube como versión aprobada, y siempre antes de medir a cualquier persona.
-- Solicitud al comité de ética, que se prepara en paralelo con el artículo (la revisión puede tardar hasta 45 días). El profesor está averiguando qué comité corresponde.
-- Compra de la IMU: el vendedor encontrado no emite boleta, y la compra hay que rendirla a la universidad. Falta confirmar si se acepta una factura extranjera o si se usa la alternativa con ESP32 + MPU-6050.
-- Contacto con Kinesiología y equipos de la UNAB, que está consultando el profesor.
-- Probar el firmware y las aplicaciones con el hardware real.
+- Solicitud al Comité de Bioética Institucional de la UNAB (primera quincena de diciembre).
+- Respuestas de Kinesiología a las preguntas del protocolo, seguro de accidentes y carta del lugar del piloto.
+- Probar la IMU (que ya tiene el profesor) con el firmware y las aplicaciones.
 
 ## Fuentes de datos
 
@@ -327,10 +336,10 @@ La bibliografía completa del estado del arte (34 fuentes) está en el documento
 
 ## Etapa 2: validación de la cámara contra una IMU (en preparación)
 
-- [Plan detallado de la Etapa 2, versión 4](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v4.pdf) (21-11-2026), pendiente de aprobación del profesor guía.
+- [Plan detallado de la Etapa 2, versión 5](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v5.pdf) (01-12-2026), aprobado por el profesor guía con los ajustes de su revisión del 30-11. Las versiones 1 a 4 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
   Los criterios de concordancia (sección 4) quedaron fijados antes de medir y no se cambiarán después de ver los datos.
-- [Protocolo de preparación de la sesión con adultos mayores](Informes/Protocolo_preparacion_sesion_adultos_mayores.pdf) (anexo del plan).
-- Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el comité de ética y el profesor guía lo aprueben.
+- [Protocolo de preparación de la sesión con adultos mayores](Informes/Protocolo_preparacion_sesion_adultos_mayores.pdf), versión 2 (anexo del plan).
+- Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el Comité de Bioética Institucional y el profesor guía lo aprueben.
 - El firmware de la IMU y las aplicaciones de registro y procesamiento están en un repositorio aparte.
 
 ### Software de la Etapa 2
