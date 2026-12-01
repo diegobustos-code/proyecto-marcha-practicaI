@@ -315,7 +315,7 @@ El profesor guía aprobó sacar del análisis principal la caminata de fl017, co
 
 **Resultados con 71 personas** (33 caen, 38 no caen)
 - Variables distintas entre grupos (Holm): frecuencia dominante (r = −0,47; p = 0,012), tiempo de zancada (0,45; 0,020), cadencia y tiempo de paso (∓0,44; 0,023).
-- AUC: solo frecuencia dominante 0,74 · modelo seleccionado 0,73 (IC 95 %: 0,57 a 0,89) · Random Forest 0,66 · TUG 0,64 (67 personas) · XGBoost 0,63 · LSTM 0,58.
+- AUC: solo frecuencia dominante 0,74 · modelo seleccionado 0,73 (IC 95 %: 0,57 a 0,89) · Random Forest 0,66 · TUG 0,64 (67 personas) · XGBoost 0,63 · LSTM 0,56 (la LSTM varía un poco según la versión de torch; esta cifra es la de la ejecución subida).
 - Modelo seleccionado contra el azar: p de Holm 0,016. Contra el TUG: diferencia 0,09, p de Holm 0,36 (sin diferencia significativa). La frecuencia dominante se elige en 41 de 50 particiones; coeficiente −0,80.
 - Umbral 1,93 Hz: sensibilidad 0,78 y especificidad 0,52 con el umbral elegido sin mirar la prueba. Brier 0,218.
 - Velocidad sola 0,65; velocidad + frecuencia dominante 0,70 (p = 0,28).
