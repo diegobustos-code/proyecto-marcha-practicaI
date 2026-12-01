@@ -27,7 +27,7 @@ Están en la carpeta [`Informes/`](Informes/), en PDF:
 | [Avance 1.3: implementación y entrenamiento de modelos](Informes/Avance_1.3_Implementacion_y_entrenamiento_de_modelos.pdf) | Random Forest, XGBoost, CNN + LSTM y extensión con registros de 3 días |
 | [Avance 1.4: evaluación y selección del modelo](Informes/Avance_1.4_Evaluacion_y_seleccion_del_modelo.pdf) | Comparación estadística, sesgo de selección y modelo final |
 
-La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instalar nada: `01_EDA_LabWalks`, `01b_Vida_diaria`, `02_EDA_CASIA`, `03_laboratorio`, `03_vida_diaria`, `03_combinado`, `04_laboratorio`, `04_vida_diaria`, `04_combinado`, `05_Evaluacion_y_seleccion`, `05b_Respuesta_revision`, `05c_Control_duracion` y `06_Simulacion_trozos_8s`.
+La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instalar nada: `01_EDA_LabWalks`, `01b_Vida_diaria`, `02_EDA_CASIA`, `03_laboratorio`, `03_vida_diaria`, `03_combinado`, `04_laboratorio`, `04_vida_diaria`, `04_combinado`, `05_Evaluacion_y_seleccion`, `05b_Respuesta_revision`, `05c_Control_duracion`, `05d_Revision_fl017`, `06_Simulacion_trozos_8s` y `07_Prueba_metronomo`.
 
 ## Notebooks
 
@@ -289,8 +289,24 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 
 - El profesor guía aprobó el plan de la Etapa 2 con ajustes. La versión 5 (01-12-2026) los incorpora: calendario con fechas reales (2.1 en diciembre de 2026, 2.2 cuando haya aprobación ética y voluntarios, probablemente en marzo de 2027), criterio de concordancia para la caminata de 1 minuto con cámara, autorización aparte para publicar los datos, Comité de Bioética Institucional de la UNAB, desviación estándar entre personas junto al ICC y conteo de correcciones fuera del rango fisiológico. Es la versión aprobada y se sube antes de medir.
 - Protocolo de preparación, versión 2: contexto para Kinesiología, seguro de accidentes y carta del lugar como pendientes, y las cinco preguntas del profesor para Kinesiología.
-- Notebook 05d (fl017): se sube sin ejecutar; los resultados se agregan cuando lo ejecute.
-- Notebook 07 (metrónomo): se sube sin ejecutar, por la misma razón.
+- Notebooks 05d (fl017) y 07 (metrónomo): se subieron sin ejecutar el 30-11 (commit 977a73b) y se ejecutaron ese mismo día (commit 6a07339). El 05d se había probado una vez antes de subirlo, para revisar que corriera; lo único que cambió después fue la familia de pruebas contra el azar y el TUG, que se igualó a la del 05b. Está declarado al inicio del notebook.
+
+**Resultados del notebook 05d** (modelos de laboratorio, 50 particiones)
+
+| Escenario | Personas | Modelo seleccionado (AUC) | Frente al azar (p de Holm) | Frecuencia dominante fija (AUC) |
+|---|---|---|---|---|
+| Original | 72 | 0,72 (0,57 a 0,88) | 0,017 | 0,75 |
+| fl017 corregido (2,61 Hz) | 72 | 0,66 (0,50 a 0,81) | 0,14 | 0,72 |
+| Sin fl017 | 71 | 0,73 (0,57 a 0,89) | 0,016 | 0,74 |
+
+- Sin fl017 todo se mantiene. Con fl017 corregido, el modelo seleccionado deja de ser mejor que el azar: la frecuencia dominante se elige en 15 de 50 particiones (antes 46) y el tiempo de zancada en 23.
+- No cambian: la frecuencia dominante sigue siendo la única variable distinta entre grupos (p de Holm 0,032), Random Forest (0,68) y XGBoost (0,64) quedan igual, ningún modelo es significativamente peor que el mejor y el umbral sigue en 1,92 Hz.
+- Según la regla escrita al inicio del notebook, hay que actualizar las cifras del artículo con el valor corregido. Por ahora la versión 7 lo informa como análisis de sensibilidad; la actualización completa (repetir 05, 05b y 05c en un notebook 05e) queda a decisión del profesor guía.
+
+**Resultados del notebook 07** (prueba exploratoria, base del metrónomo)
+- 12 estimaciones (6 caminatas × 2 cámaras). 3 fueron errores gruesos, todas en videos con menos de 4,4 s útiles, donde MediaPipe no siguió a la persona.
+- En las 9 restantes, el sesgo fue −0,036 Hz (−2,2 pasos/min) y los límites de acuerdo, de −0,082 a 0,010 Hz. El video subestimó la cadencia en las 9, probablemente por los 10 cuadros por segundo de la base.
+- No es una comparación formal: los criterios se fijaron después de esta prueba.
 
 ### Semanas 12-13 · Sub-etapa 1.5: artículo
 
@@ -302,6 +318,7 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 - La versión 7 (01-12-2026) responde a la revisión del 30-11: revisa a Weiss *et al.* en el original (la columna "6 Months Fall" son las caídas de los seis meses *previos*; el seguimiento prospectivo de seis meses no está en LTMM), agrega el análisis de fl017, rehace la figura 2 en tres paneles, explica en una nota por qué XGBoost aparece con 0,64 y 0,67, deja solo a Barry *et al.* como cita del TUG, cambia el título y completa autoría, financiamiento, conflictos de interés y la declaración de uso de IA. Sigue sin subirse hasta que el profesor apruebe los puntos 1 y 2 de su revisión.
 
 **Pendiente**
+- Decisión del profesor guía sobre fl017: actualizar todas las cifras del artículo (notebook 05e) o dejarlo como análisis de sensibilidad.
 - Solicitud al Comité de Bioética Institucional de la UNAB (primera quincena de diciembre).
 - Respuestas de Kinesiología a las preguntas del protocolo, seguro de accidentes y carta del lugar del piloto.
 - Probar la IMU (que ya tiene el profesor) con el firmware y las aplicaciones.

@@ -11,3 +11,6 @@ datos/procesados/vida_diaria/senales/
 *.mov
 *.task
 *.zip
+
+# Copias temporales de Jupyter Lab
+.virtual_documents/
