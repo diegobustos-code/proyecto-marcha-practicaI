@@ -1,0 +1,34 @@
+escenario,prueba,diferencia,p,p_holm
+original,seleccionado vs azar,0.22370323129251696,0.0056278445866215325,0.016883533759864598
+original,seleccionado vs Solo TUG,0.06641156462585034,0.43063907461440154,0.4668674395283344
+original,frecuencia dominante vs azar,0.24533588435374148,0.0005172766695930778,0.0020691066783723113
+original,frecuencia dominante vs Solo TUG,0.08804421768707484,0.2334337197641672,0.4668674395283344
+original,1 variable de cámara elegida en cada partición vs 1 variable elegida en cada partición,0.10059523809523808,0.1788367536886454,1.0
+original,1 variable de cámara elegida en cada partición vs 3 variables elegidas en cada partición,0.0743154761904762,0.24154957378221328,1.0
+original,"1 variable de cámara elegida en cada partición vs Logística, variables de cámara",0.09063350340136055,0.1565136151379547,1.0
+original,1 variable de cámara elegida en cada partición vs Random Forest (14 variables),0.04707908163265307,0.5128494832589489,1.0
+original,"1 variable de cámara elegida en cada partición vs Random Forest, variables de cámara",0.06214710884353743,0.3181818362395466,1.0
+original,1 variable de cámara elegida en cada partición vs Solo TUG,0.06641156462585034,0.43063907461440154,1.0
+original,1 variable de cámara elegida en cada partición vs XGBoost (14 variables),0.0798171768707483,0.3507317419081712,1.0
+fl017 corregido,seleccionado vs azar,0.1582482993197279,0.04744303075245763,0.1423290922573729
+fl017 corregido,seleccionado vs Solo TUG,0.0009566326530612201,0.991674290006849,0.991674290006849
+fl017 corregido,frecuencia dominante vs azar,0.21628826530612244,0.0016645640025876002,0.006658256010350401
+fl017 corregido,frecuencia dominante vs Solo TUG,0.05899659863945578,0.4455762531849332,0.8911525063698664
+fl017 corregido,Random Forest (14 variables) vs 1 variable de cámara elegida en cada partición,0.017908163265306126,0.8208282251105102,1.0
+fl017 corregido,Random Forest (14 variables) vs 1 variable elegida en cada partición,0.08937925170068026,0.11485718632367806,0.8040003042657464
+fl017 corregido,Random Forest (14 variables) vs 3 variables elegidas en cada partición,0.06799319727891158,0.2574605263314804,1.0
+fl017 corregido,"Random Forest (14 variables) vs Logística, variables de cámara",0.10125850340136056,0.1456884560424205,0.874130736254523
+fl017 corregido,"Random Forest (14 variables) vs Random Forest, variables de cámara",0.01868197278911565,0.7562654565924457,1.0
+fl017 corregido,Random Forest (14 variables) vs Solo TUG,0.01886479591836734,0.7902456938727447,1.0
+fl017 corregido,Random Forest (14 variables) vs XGBoost (14 variables),0.033010204081632646,0.38166255732003324,1.0
+sin fl017,seleccionado vs azar,0.22882653061224484,0.005166797678165727,0.01550039303449718
+sin fl017,seleccionado vs Solo TUG,0.08747448979591836,0.24574354952759497,0.3564780725129087
+sin fl017,frecuencia dominante vs azar,0.24116071428571428,0.0028327613228037235,0.011331045291214894
+sin fl017,frecuencia dominante vs Solo TUG,0.09980867346938777,0.17823903625645435,0.3564780725129087
+sin fl017,1 variable de cámara elegida en cada partición vs 1 variable elegida en cada partición,0.0798171768707483,0.2795623915731564,0.7013623887965158
+sin fl017,1 variable de cámara elegida en cada partición vs 3 variables elegidas en cada partición,0.06726190476190476,0.14027247775930315,0.7013623887965158
+sin fl017,"1 variable de cámara elegida en cada partición vs Logística, variables de cámara",0.09241496598639456,0.05952006353421714,0.41664044473952
+sin fl017,1 variable de cámara elegida en cada partición vs Random Forest (14 variables),0.0694812925170068,0.16708427205275275,0.7013623887965158
+sin fl017,"1 variable de cámara elegida en cada partición vs Random Forest, variables de cámara",0.08007653061224489,0.14684211531885275,0.7013623887965158
+sin fl017,1 variable de cámara elegida en cada partición vs Solo TUG,0.08747448979591836,0.24574354952759497,0.7013623887965158
+sin fl017,1 variable de cámara elegida en cada partición vs XGBoost (14 variables),0.10054421768707482,0.07575375191396994,0.4545225114838196
