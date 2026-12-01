@@ -1,22 +1,22 @@
 {
-  "fecha": "2026-11-03T09:38:09",
+  "fecha": "2026-12-01T18:16:03",
   "modelo": "1 variable de cámara elegida en cada partición",
   "tipo": "LogisticRegression",
   "variables_en_orden": [
     "frec_dominante_hz"
   ],
-  "datos_de_entrenamiento": "datos/procesados/labwalks_modelo.csv + labwalks_variables.csv (72 personas)",
+  "datos_de_entrenamiento": "datos/procesados/labwalks_modelo.csv + labwalks_variables.csv (71 personas)",
   "etiqueta": "cae (1 = cae, 0 = no cae)",
-  "umbral_tamizaje": 0.3995,
+  "umbral_tamizaje": 0.396,
   "sensibilidad_objetivo": 0.8,
-  "especificidad_con_umbral": 0.468,
+  "especificidad_con_umbral": 0.466,
   "validacion": {
-    "exactitud": "0.69 ± 0.12",
-    "sensibilidad": "0.57 ± 0.21",
-    "especificidad": "0.80 ± 0.13",
-    "f1": "0.62 ± 0.17",
-    "auc": "0.72 ± 0.15",
-    "auc_ic95": "[0.57; 0.88]",
+    "exactitud": "0.68 ± 0.11",
+    "sensibilidad": "0.55 ± 0.18",
+    "especificidad": "0.79 ± 0.13",
+    "f1": "0.61 ± 0.16",
+    "auc": "0.73 ± 0.15",
+    "auc_ic95": "[0.57; 0.89]",
     "pruebas": 50
   },
   "criterios": [
@@ -27,7 +27,7 @@
   "motivo": "no es significativamente peor que el mejor modelo de laboratorio (1 variable de cámara elegida en cada partición) y es el candidato más simple (1 variable(s))",
   "mejor_modelo_laboratorio": {
     "modelo": "1 variable de cámara elegida en cada partición",
-    "auc": 0.724
+    "auc": 0.729
   },
   "versiones": {
     "python": "3.14.6",

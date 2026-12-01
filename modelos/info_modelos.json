@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-10-27T10:14:22",
+  "fecha": "2026-12-01T18:05:03",
   "datos": "datos/procesados/labwalks_modelo.csv",
-  "personas": 72,
+  "personas": 71,
   "variables_en_orden": [
     "cadencia_pasos_min",
     "cv_tiempo_paso_pct",
@@ -22,28 +22,28 @@
   "validacion": "5 particiones estratificadas x 10 repeticiones, semilla 42",
   "metricas_validacion": {
     "Random Forest": {
-      "exactitud_mean": 0.6067,
-      "exactitud_std": 0.1094,
-      "sensibilidad_mean": 0.6024,
-      "sensibilidad_std": 0.1674,
-      "especificidad_mean": 0.6104,
-      "especificidad_std": 0.1771,
-      "f1_mean": 0.586,
-      "f1_std": 0.1157,
-      "auc_mean": 0.6766,
-      "auc_std": 0.1366
+      "exactitud_mean": 0.6085,
+      "exactitud_std": 0.1272,
+      "sensibilidad_mean": 0.5776,
+      "sensibilidad_std": 0.1523,
+      "especificidad_mean": 0.6368,
+      "especificidad_std": 0.1987,
+      "f1_mean": 0.5771,
+      "f1_std": 0.1282,
+      "auc_mean": 0.6593,
+      "auc_std": 0.1592
     },
     "XGBoost": {
-      "exactitud_mean": 0.5946,
-      "exactitud_std": 0.1271,
-      "sensibilidad_mean": 0.5486,
-      "sensibilidad_std": 0.1942,
-      "especificidad_mean": 0.635,
-      "especificidad_std": 0.1945,
-      "f1_mean": 0.551,
-      "f1_std": 0.1547,
-      "auc_mean": 0.6439,
-      "auc_std": 0.1528
+      "exactitud_mean": 0.5774,
+      "exactitud_std": 0.125,
+      "sensibilidad_mean": 0.5248,
+      "sensibilidad_std": 0.1818,
+      "especificidad_mean": 0.6275,
+      "especificidad_std": 0.2051,
+      "f1_mean": 0.5276,
+      "f1_std": 0.1447,
+      "auc_mean": 0.6283,
+      "auc_std": 0.1566
     }
   },
   "parametros": {
