@@ -12,7 +12,7 @@ Clasificación del riesgo de caída a partir de la marcha, con datos abiertos (P
 | 1.2 Obtención y preparación de datos | 4-5 | Dataset limpio + notebooks de EDA | ✅ Aprobado (06-11-2026) |
 | 1.3 Implementación y entrenamiento de modelos | 6-9 | Notebooks con los tres modelos entrenados (+ extensión con vida diaria) | ✅ Aprobado (06-11-2026) |
 | 1.4 Evaluación y selección del modelo | 10-11 | Tabla comparativa + informe de selección | ✅ Aprobado (06-11-2026), con los análisis complementarios de los notebooks 05b y 05c |
-| 1.5 Artículo metodológico (IEEE) | 12-14 | Borrador del paper | Borrador v7 en español e inglés (01-12-2026), en revisión del profesor guía |
+| 1.5 Artículo metodológico (IEEE) | 12-14 | Borrador del paper | Borrador v8 en español e inglés (01-12-2026), sin la caminata fl017, en revisión del profesor guía |
 
 La revisión del profesor guía, Ángel Custodio (1 de noviembre de 2026), lo que se hizo con cada observación y su carta de aprobación (6 de noviembre de 2026) están en la bitácora.
 
@@ -35,6 +35,7 @@ La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instala
 |---|---|---|
 | `notebooks/01_EDA_LabWalks.ipynb` | 1.2 | Carga las caminatas de laboratorio de LTMM (PhysioNet), control de calidad, limpieza, variables de marcha y análisis exploratorio. Genera el dataset limpio. |
 | `notebooks/01b_Vida_diaria.ipynb` | 1.3 (extensión) | Procesa los registros de 3 días de LTMM: detecta los tramos de marcha (detector calibrado con las caminatas de laboratorio), les calcula las mismas variables y resume cada persona. Genera las tablas de vida diaria y combinada. |
+| `notebooks/01c_Exclusion_fl017.ipynb` | 1.5 (revisión del 01-12) | Aplica el criterio de exclusión por error de medición de la frecuencia dominante, deja registrada la caminata excluida en `datos/procesados/exclusiones.csv`, guarda copia de las tablas con 72 personas (`*_72.csv`) y genera `labwalks_modelo.csv` con 71 personas y las mismas 14 variables. Hay que correrlo antes de 03, 04, 05, 05b y 05c. |
 | `notebooks/02_EDA_CASIA.ipynb` | 1.2 | Revisa las siluetas de CASIA A, B y C: inventario, completitud, calidad y cadencia estimada desde la imagen. |
 | `notebooks/03_Modelos_RF_XGBoost.ipynb` | 1.3 | Entrena y valida Random Forest y XGBoost, y los compara con tres referencias simples (sin modelo, una variable y TUG). |
 | `notebooks/04_Modelo_LSTM.ipynb` | 1.3 | Entrena y valida una red CNN + LSTM con las señales, y compara los tres modelos en las mismas particiones. |
@@ -99,7 +100,7 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 | García-de-Villa *et al.* | 2025 | 157 mayores de 70 años | IMU en el pie | Máquina de vectores de soporte | Exactitud 79,6 % | Retrospectiva |
 | Sakane *et al.* | 2025 | 190 trabajadores de mediana edad | Cámara RGB + MediaPipe | Aprendizaje automático | AUC 0,909 (hombres) y 0,670 (mujeres) | Retrospectiva |
 | Alqurashi *et al.* | 2026 | 163 personas de 70 a 98 años | IMU | CNN y LSTM | Exactitud 87-92 % validando por sujeto | Retrospectiva |
-| **Este proyecto** | 2026 | 72 adultos mayores (LTMM) | Acelerómetro lumbar, 1 min | Regresión logística (1 variable) | **AUC 0,72** (IC 95 %: 0,57-0,88), exactitud 69 %; validación cruzada 5 × 10 por sujeto | Retrospectiva |
+| **Este proyecto** | 2026 | 71 adultos mayores (LTMM) | Acelerómetro lumbar, 1 min | Regresión logística (1 variable) | **AUC 0,73** (IC 95 %: 0,57-0,89); validación cruzada 5 × 10 por sujeto | Retrospectiva |
 
 **Brechas identificadas** y cómo las aborda el proyecto:
 
@@ -137,7 +138,7 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 **Decisiones**
 - `n_pasos` no se usa como variable, porque depende de la duración del registro.
 - Se descartan los intervalos entre pasos fuera de 0,5–1,5 veces la mediana (pausas y giros) antes de calcular el CV.
-- Se excluye un registro si se descarta más del 20 % de sus intervalos: se excluyó fl015 (28 %). Muestra final: 72 personas (38 no caen, 34 caen).
+- Se excluye un registro si se descarta más del 20 % de sus intervalos: se excluyó fl015 (28 %). Muestra final: 72 personas (38 no caen, 34 caen). El 01-12-2026 se excluyó además la caminata de fl017 por error de medición (notebook 01c), y el análisis principal quedó con 71 personas (38 no caen, 33 caen).
 - 14 variables no redundantes para los modelos (`labwalks_modelo.csv`).
 - CASIA no se usa para entrenar; se reserva para probar la estimación de pose en la Etapa 2.
 
@@ -301,7 +302,29 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 
 - Sin fl017 todo se mantiene. Con fl017 corregido, el modelo seleccionado deja de ser mejor que el azar: la frecuencia dominante se elige en 15 de 50 particiones (antes 46) y el tiempo de zancada en 23.
 - No cambian: la frecuencia dominante sigue siendo la única variable distinta entre grupos (p de Holm 0,032), Random Forest (0,68) y XGBoost (0,64) quedan igual, ningún modelo es significativamente peor que el mejor y el umbral sigue en 1,92 Hz.
-- Según la regla escrita al inicio del notebook, hay que actualizar las cifras del artículo con el valor corregido. Por ahora la versión 7 lo informa como análisis de sensibilidad; la actualización completa (repetir 05, 05b y 05c en un notebook 05e) queda a decisión del profesor guía.
+- Según la regla escrita al inicio del notebook, había que actualizar las cifras del artículo. La versión 7 lo informó como análisis de sensibilidad y dejó la decisión al profesor guía.
+
+### Exclusión de la caminata de fl017 (01-12-2026)
+
+El profesor guía aprobó sacar del análisis principal la caminata de fl017, con la condición de informarlo. Se decidió después de ver los resultados, y así se declara en el artículo y en el plan.
+
+**Por qué se excluye**
+- La frecuencia dominante de fl017 quedó en la frecuencia de zancada (1,29 Hz) y no en la de pasos. La regla de errores gruesos la lleva a 2,61 Hz, pero su ritmo contado es 2,38 Hz: ninguno de los dos valores describe bien esa caminata.
+- Criterio escrito para cualquier caminata: se excluye si, después de la regla, la frecuencia dominante queda fuera de 1,3 a 2,5 Hz o difiere en más de 0,15 Hz del ritmo contado. Solo fl017 lo cumple; en las otras 71 caminatas la diferencia máxima es 0,10 Hz.
+- No se cambia nada más: las mismas 14 variables, las mismas 50 particiones y la misma semilla. Con 71 personas el filtro de correlación habría sacado la frecuencia dominante (ρ con la cadencia 0,96), por eso se mantienen las variables originales; el notebook 01c lo informa.
+
+**Resultados con 71 personas** (33 caen, 38 no caen)
+- Variables distintas entre grupos (Holm): frecuencia dominante (r = −0,47; p = 0,012), tiempo de zancada (0,45; 0,020), cadencia y tiempo de paso (∓0,44; 0,023).
+- AUC: solo frecuencia dominante 0,74 · modelo seleccionado 0,73 (IC 95 %: 0,57 a 0,89) · Random Forest 0,66 · TUG 0,64 (67 personas) · XGBoost 0,63 · LSTM 0,58.
+- Modelo seleccionado contra el azar: p de Holm 0,016. Contra el TUG: diferencia 0,09, p de Holm 0,36 (sin diferencia significativa). La frecuencia dominante se elige en 41 de 50 particiones; coeficiente −0,80.
+- Umbral 1,93 Hz: sensibilidad 0,78 y especificidad 0,52 con el umbral elegido sin mirar la prueba. Brier 0,218.
+- Velocidad sola 0,65; velocidad + frecuencia dominante 0,70 (p = 0,28).
+- Control de duración (05c, 24 s): la frecuencia dominante sigue siendo significativa (p de Holm 0,026) y su AUC es 0,72.
+
+**Dónde quedan los resultados con 72 personas**
+- `resultados/analisis_original_72/` y `modelos/analisis_original_72/` guardan los resultados y modelos tal como se informaron en los avances 1.3 y 1.4. Las cifras de esas secciones de este README son las de 72 personas y no se cambiaron.
+- El notebook 05d sigue leyendo la tabla de 72 personas (`labwalks_modelo_72.csv`), para poder repetir los tres escenarios.
+- En el artículo (versión 8), una tabla compara sin fl017, original y fl017 corregido.
 
 **Resultados del notebook 07** (prueba exploratoria, base del metrónomo)
 - 12 estimaciones (6 caminatas × 2 cámaras). 3 fueron errores gruesos, todas en videos con menos de 4,4 s útiles, donde MediaPipe no siguió a la persona.
@@ -316,9 +339,10 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 - Queda en la carpeta del profesor guía para su revisión. Se subirá a este repositorio cuando él, que es coautor, lo apruebe.
 
 - La versión 7 (01-12-2026) responde a la revisión del 30-11: revisa a Weiss *et al.* en el original (la columna "6 Months Fall" son las caídas de los seis meses *previos*; el seguimiento prospectivo de seis meses no está en LTMM), agrega el análisis de fl017, rehace la figura 2 en tres paneles, explica en una nota por qué XGBoost aparece con 0,64 y 0,67, deja solo a Barry *et al.* como cita del TUG, cambia el título y completa autoría, financiamiento, conflictos de interés y la declaración de uso de IA. Sigue sin subirse hasta que el profesor apruebe los puntos 1 y 2 de su revisión.
+- La versión 8 (01-12-2026) deja fuera la caminata de fl017 con el criterio del notebook 01c, actualiza todas las cifras a 71 personas y agrega una sección de métodos sobre la exclusión y una tabla con los tres escenarios. La exclusión se declara como decisión posterior a ver los datos.
 
 **Pendiente**
-- Decisión del profesor guía sobre fl017: actualizar todas las cifras del artículo (notebook 05e) o dejarlo como análisis de sensibilidad.
+- Revisión de la versión 8 del artículo por el profesor guía.
 - Solicitud al Comité de Bioética Institucional de la UNAB (primera quincena de diciembre).
 - Respuestas de Kinesiología a las preguntas del protocolo, seguro de accidentes y carta del lugar del piloto.
 - Probar la IMU (que ya tiene el profesor) con el firmware y las aplicaciones.
@@ -353,7 +377,7 @@ La bibliografía completa del estado del arte (34 fuentes) está en el documento
 
 ## Etapa 2: validación de la cámara contra una IMU (en preparación)
 
-- [Plan detallado de la Etapa 2, versión 5](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v5.pdf) (01-12-2026), aprobado por el profesor guía con los ajustes de su revisión del 30-11. Las versiones 1 a 4 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
+- [Plan detallado de la Etapa 2, versión 6](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v6.pdf) (01-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más las cifras sin fl017. Las versiones 1 a 5 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
   Los criterios de concordancia (sección 4) quedaron fijados antes de medir y no se cambiarán después de ver los datos.
 - [Protocolo de preparación de la sesión con adultos mayores](Informes/Protocolo_preparacion_sesion_adultos_mayores.pdf), versión 2 (anexo del plan).
 - Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el Comité de Bioética Institucional y el profesor guía lo aprueben.
