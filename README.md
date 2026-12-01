@@ -27,7 +27,7 @@ Están en la carpeta [`Informes/`](Informes/), en PDF:
 | [Avance 1.3: implementación y entrenamiento de modelos](Informes/Avance_1.3_Implementacion_y_entrenamiento_de_modelos.pdf) | Random Forest, XGBoost, CNN + LSTM y extensión con registros de 3 días |
 | [Avance 1.4: evaluación y selección del modelo](Informes/Avance_1.4_Evaluacion_y_seleccion_del_modelo.pdf) | Comparación estadística, sesgo de selección y modelo final |
 
-La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instalar nada: `01_EDA_LabWalks`, `01b_Vida_diaria`, `02_EDA_CASIA`, `03_laboratorio`, `03_vida_diaria`, `03_combinado`, `04_laboratorio`, `04_vida_diaria`, `04_combinado`, `05_Evaluacion_y_seleccion`, `05b_Respuesta_revision`, `05c_Control_duracion`, `05d_Revision_fl017`, `06_Simulacion_trozos_8s` y `07_Prueba_metronomo`.
+La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instalar nada: `01_EDA_LabWalks`, `01b_Vida_diaria`, `01c_Exclusion_fl017`, `02_EDA_CASIA`, `03_laboratorio`, `03_vida_diaria`, `03_combinado`, `04_laboratorio`, `04_vida_diaria`, `04_combinado`, `05_Evaluacion_y_seleccion`, `05b_Respuesta_revision`, `05c_Control_duracion`, `05d_Revision_fl017`, `06_Simulacion_trozos_8s` y `07_Prueba_metronomo`. Los de laboratorio (`03_laboratorio`, `04_laboratorio`, `05`, `05b` y `05c`) son los de la ejecución sin fl017 (01-12-2026).
 
 ## Notebooks
 
