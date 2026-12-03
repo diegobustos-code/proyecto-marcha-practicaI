@@ -1,0 +1,22 @@
+fuente,mejor,modelo,pruebas,diferencia_auc,p,p_holm,peor_que_el_mejor
+laboratorio,1 variable de cámara elegida en cada partición,1 variable elegida en cada partición,50,0.0798171768707483,0.2795623915731564,0.8416348665558189,no
+laboratorio,1 variable de cámara elegida en cada partición,3 variables elegidas en cada partición,50,0.06726190476190476,0.14027247775930315,0.8416348665558189,no
+laboratorio,1 variable de cámara elegida en cada partición,LSTM,15,0.186281179138322,0.01293240658113136,0.11639165923018224,no
+laboratorio,1 variable de cámara elegida en cada partición,"Logística, variables de cámara",50,0.09241496598639456,0.05952006353421714,0.4761605082737371,no
+laboratorio,1 variable de cámara elegida en cada partición,Random Forest,50,0.0694812925170068,0.16708427205275278,0.8416348665558189,no
+laboratorio,1 variable de cámara elegida en cada partición,"Random Forest, variables de cámara",50,0.08007653061224489,0.14684211531885275,0.8416348665558189,no
+laboratorio,1 variable de cámara elegida en cada partición,Solo TUG,50,0.08747448979591836,0.24574354952759503,0.8416348665558189,no
+laboratorio,1 variable de cámara elegida en cada partición,Solo frecuencia dominante,50,-0.012334183673469388,0.4419580710299066,0.8416348665558189,no
+laboratorio,1 variable de cámara elegida en cada partición,XGBoost,50,0.10054421768707482,0.07575375191396994,0.5302762633977895,no
+vida_diaria,"Variabilidad entre tramos, Random Forest",LSTM,15,0.005555555555555569,0.9673894384271995,1.0,no
+vida_diaria,"Variabilidad entre tramos, Random Forest",Random Forest,50,0.018750000000000017,0.7690629820630576,1.0,no
+vida_diaria,"Variabilidad entre tramos, Random Forest",Solo TUG,50,0.028541666666666677,0.7286244022668528,1.0,no
+vida_diaria,"Variabilidad entre tramos, Random Forest",Solo frecuencia dominante,50,0.24958333333333335,0.025687227886837898,0.20549782309470319,no
+vida_diaria,"Variabilidad entre tramos, Random Forest","Tramos largos, 3 variables elegidas",50,0.05041666666666668,0.4877007214218299,1.0,no
+vida_diaria,"Variabilidad entre tramos, Random Forest","Tramos largos, Random Forest",50,0.13166666666666668,0.052366462059477564,0.3141987723568654,no
+vida_diaria,"Variabilidad entre tramos, Random Forest","Variabilidad entre tramos, 3 variables elegidas",50,0.17791666666666667,0.02712023547878199,0.20549782309470319,no
+vida_diaria,"Variabilidad entre tramos, Random Forest",XGBoost,50,0.031666666666666676,0.6018588490596273,1.0,no
+combinado,Solo TUG,LSTM,15,0.06063492063492063,0.5531035654830966,1.0,no
+combinado,Solo TUG,Random Forest,50,0.009714285714285724,0.9160491073433908,1.0,no
+combinado,Solo TUG,Solo frecuencia dominante,50,-0.075,0.4053975448901927,1.0,no
+combinado,Solo TUG,XGBoost,50,0.07961904761904762,0.40313519745722837,1.0,no

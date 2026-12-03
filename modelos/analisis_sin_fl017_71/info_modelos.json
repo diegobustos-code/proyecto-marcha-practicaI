@@ -1,0 +1,70 @@
+{
+  "fecha": "2026-12-01T18:05:03",
+  "datos": "datos/procesados/labwalks_modelo.csv",
+  "personas": 71,
+  "variables_en_orden": [
+    "cadencia_pasos_min",
+    "cv_tiempo_paso_pct",
+    "cv_tiempo_zancada_pct",
+    "regularidad_paso",
+    "regularidad_zancada",
+    "simetria",
+    "frec_dominante_hz",
+    "amplitud_dominante",
+    "ancho_pico_hz",
+    "rms_acc_ml",
+    "rms_acc_ap",
+    "rms_giro_yaw",
+    "rms_giro_pitch",
+    "rms_giro_roll"
+  ],
+  "etiqueta": "cae (1 = cae, 0 = no cae)",
+  "validacion": "5 particiones estratificadas x 10 repeticiones, semilla 42",
+  "metricas_validacion": {
+    "Random Forest": {
+      "exactitud_mean": 0.6085,
+      "exactitud_std": 0.1272,
+      "sensibilidad_mean": 0.5776,
+      "sensibilidad_std": 0.1523,
+      "especificidad_mean": 0.6368,
+      "especificidad_std": 0.1987,
+      "f1_mean": 0.5771,
+      "f1_std": 0.1282,
+      "auc_mean": 0.6593,
+      "auc_std": 0.1592
+    },
+    "XGBoost": {
+      "exactitud_mean": 0.5774,
+      "exactitud_std": 0.125,
+      "sensibilidad_mean": 0.5248,
+      "sensibilidad_std": 0.1818,
+      "especificidad_mean": 0.6275,
+      "especificidad_std": 0.2051,
+      "f1_mean": 0.5276,
+      "f1_std": 0.1447,
+      "auc_mean": 0.6283,
+      "auc_std": 0.1566
+    }
+  },
+  "parametros": {
+    "Random Forest": {
+      "class_weight": "balanced",
+      "min_samples_leaf": 2,
+      "n_estimators": 500
+    },
+    "XGBoost": {
+      "colsample_bytree": 0.8,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "n_estimators": 300,
+      "subsample": 0.8
+    }
+  },
+  "versiones": {
+    "python": "3.14.6",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.1",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  }
+}

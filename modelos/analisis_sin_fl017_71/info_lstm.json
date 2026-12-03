@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-12-01T18:10:55",
+  "datos": "laboratorio: señales de las personas de labwalks_modelo.csv, máximo 60 ventanas por persona",
+  "personas": 71,
+  "canales_en_orden": [
+    "acc_v",
+    "acc_ml",
+    "acc_ap",
+    "giro_yaw",
+    "giro_pitch",
+    "giro_roll"
+  ],
+  "entrada": {
+    "frecuencia_hz": 50,
+    "diezmado_desde_100_hz": 2,
+    "ventana_s": 5.0,
+    "paso_s": 2.5,
+    "muestras_por_ventana": 250
+  },
+  "normalizacion": {
+    "media": [
+      -0.0001340000017080456,
+      -0.038169000297784805,
+      -0.11770500242710114,
+      0.871554970741272,
+      -0.2375659942626953,
+      0.20410700142383575
+    ],
+    "desviacion": [
+      0.20545999705791473,
+      0.1541450023651123,
+      0.2125599980354309,
+      27.550756454467773,
+      15.851943969726562,
+      17.475210189819336
+    ]
+  },
+  "red": {
+    "tipo": "CNN + LSTM",
+    "filtros_convolucion": [
+      16,
+      32
+    ],
+    "tamano_oculto": 32,
+    "dropout": 0.3,
+    "tasa_aprendizaje": 0.001,
+    "tamano_lote": 32,
+    "epocas_entrenadas": 40
+  },
+  "prediccion_persona": "promedio de la probabilidad de sus ventanas; umbral 0,5",
+  "validacion": "5 particiones estratificadas x 3 repeticiones, semilla 42",
+  "metricas_validacion": {
+    "exactitud": 0.5127,
+    "sensibilidad": 0.5048,
+    "especificidad": 0.5143,
+    "f1": 0.4455,
+    "auc": 0.562
+  },
+  "versiones": {
+    "python": "3.14.6",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6"
+  }
+}
