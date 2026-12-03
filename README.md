@@ -27,7 +27,7 @@ Están en la carpeta [`Informes/`](Informes/), en PDF:
 | [Avance 1.3: implementación y entrenamiento de modelos](Informes/Avance_1.3_Implementacion_y_entrenamiento_de_modelos.pdf) | Random Forest, XGBoost, CNN + LSTM y extensión con registros de 3 días |
 | [Avance 1.4: evaluación y selección del modelo](Informes/Avance_1.4_Evaluacion_y_seleccion_del_modelo.pdf) | Comparación estadística, sesgo de selección y modelo final |
 
-La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instalar nada: `01_EDA_LabWalks`, `01b_Vida_diaria`, `01c_Exclusion_fl017` (se reemplaza por `01c_Correccion_fl017` en la próxima exportación), `02_EDA_CASIA`, `03_laboratorio`, `03_vida_diaria`, `03_combinado`, `04_laboratorio`, `04_vida_diaria`, `04_combinado`, `05_Evaluacion_y_seleccion`, `05b_Respuesta_revision`, `05c_Control_duracion`, `05d_Revision_fl017`, `06_Simulacion_trozos_8s` y `07_Prueba_metronomo`. Los de laboratorio (`03_laboratorio`, `04_laboratorio`, `05`, `05b`, `05c` y `05d`) todavía son los de la ejecución sin fl017 (01-12-2026); se reemplazan cuando se vuelvan a correr con fl017 corregido.
+La misma carpeta tiene los notebooks exportados a HTML, para leerlos sin instalar nada: `01_EDA_LabWalks`, `01b_Vida_diaria`, `01c_Correccion_fl017`, `02_EDA_CASIA`, `03_laboratorio`, `03_vida_diaria`, `03_combinado`, `04_laboratorio`, `04_vida_diaria`, `04_combinado`, `05_Evaluacion_y_seleccion`, `05b_Respuesta_revision`, `05c_Control_duracion`, `05d_Revision_fl017`, `06_Simulacion_trozos_8s` y `07_Prueba_metronomo`. Los de laboratorio (`01c`, `03_laboratorio`, `04_laboratorio`, `05`, `05b`, `05c` y `05d`) son los de la ejecución con fl017 corregido (03-12-2026).
 
 ## Notebooks
 
@@ -351,11 +351,11 @@ El profesor guía observó que excluir a fl017 favorecía el resultado, porque e
 - 05d agrega el escenario «ritmo contado» como principal.
 - Los resultados y modelos con 71 personas quedan en `resultados/analisis_sin_fl017_71/` y `modelos/analisis_sin_fl017_71/`, con un LEEME.
 
-**Resultados con 72 personas y fl017 corregido** (obtenidos en una ejecución de prueba; las cifras definitivas son las de la ejecución que se suba)
+**Resultados con 72 personas y fl017 corregido** (ejecución del 03-12-2026, commit ee66988)
 - Variables distintas entre grupos (Holm): solo la frecuencia dominante (medianas 1,80 y 1,93 Hz; r = −0,43; p = 0,032).
-- AUC: frecuencia dominante fija 0,72 · Random Forest 0,68 · modelo seleccionado 0,67 (IC 95 %: 0,53 a 0,82) · TUG 0,66 · XGBoost 0,64 · LSTM cerca de 0,55.
+- AUC: frecuencia dominante fija 0,72 · Random Forest 0,68 · modelo seleccionado 0,67 (IC 95 %: 0,53 a 0,82) · TUG 0,66 · XGBoost 0,64 · CNN-LSTM 0,55 (la LSTM varía un poco según la versión de torch; esta es la de la ejecución subida).
 - Modelo seleccionado contra el azar: p de Holm 0,063 (ya no es significativo). Contra el TUG: diferencia 0,02, p de Holm 0,89. La frecuencia dominante se elige en 39 de 50 particiones.
-- Umbral 1,94 Hz: sensibilidad 0,80 y especificidad 0,47. Velocidad sola 0,67.
+- Umbral del modelo final 1,94 Hz (el umbral elegido sin mirar la prueba queda en 1,93 Hz en promedio): sensibilidad 0,80 y especificidad 0,47. Velocidad sola 0,67.
 - Control de duración (05c, 24 s): la frecuencia dominante deja de ser significativa (p de Holm 0,12) y la duración sola llega a 0,74. La duración explica al menos parte del resultado.
 - 05d: el AUC del modelo seleccionado va de 0,66 a 0,73 según cómo se trate a fl017.
 - Plan de la Etapa 2, versión 8, y protocolo, versión 4: el umbral pasa a 1,94 Hz; el diseño no cambia.
