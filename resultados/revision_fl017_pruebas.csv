@@ -10,6 +10,17 @@ original,1 variable de cámara elegida en cada partición vs Random Forest (14 v
 original,"1 variable de cámara elegida en cada partición vs Random Forest, variables de cámara",0.06214710884353743,0.3181818362395466,1.0
 original,1 variable de cámara elegida en cada partición vs Solo TUG,0.06641156462585034,0.43063907461440154,1.0
 original,1 variable de cámara elegida en cada partición vs XGBoost (14 variables),0.0798171768707483,0.3507317419081712,1.0
+fl017 ritmo contado,seleccionado vs azar,0.1744770408163265,0.021067536736818954,0.06320261021045687
+fl017 ritmo contado,seleccionado vs Solo TUG,0.01718537414965986,0.8463348548812115,0.8911525063698664
+fl017 ritmo contado,frecuencia dominante vs azar,0.21628826530612244,0.0016645640025876002,0.006658256010350401
+fl017 ritmo contado,frecuencia dominante vs Solo TUG,0.05899659863945578,0.4455762531849332,0.8911525063698664
+fl017 ritmo contado,Random Forest (14 variables) vs 1 variable de cámara elegida en cada partición,0.001679421768707482,0.9827772724649149,1.0
+fl017 ritmo contado,Random Forest (14 variables) vs 1 variable elegida en cada partición,0.09348639455782312,0.08296184860417051,0.5807329402291935
+fl017 ritmo contado,Random Forest (14 variables) vs 3 variables elegidas en cada partición,0.06799319727891157,0.22902124310287753,1.0
+fl017 ritmo contado,"Random Forest (14 variables) vs Logística, variables de cámara",0.08435374149659865,0.25985800060952924,1.0
+fl017 ritmo contado,"Random Forest (14 variables) vs Random Forest, variables de cámara",0.01868197278911565,0.7562654565924457,1.0
+fl017 ritmo contado,Random Forest (14 variables) vs Solo TUG,0.01886479591836734,0.7902456938727447,1.0
+fl017 ritmo contado,Random Forest (14 variables) vs XGBoost (14 variables),0.033010204081632646,0.38166255732003324,1.0
 fl017 corregido,seleccionado vs azar,0.1582482993197279,0.04744303075245763,0.1423290922573729
 fl017 corregido,seleccionado vs Solo TUG,0.0009566326530612201,0.991674290006849,0.991674290006849
 fl017 corregido,frecuencia dominante vs azar,0.21628826530612244,0.0016645640025876002,0.006658256010350401

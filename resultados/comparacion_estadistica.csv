@@ -1,13 +1,13 @@
 fuente,mejor,modelo,pruebas,diferencia_auc,p,p_holm,peor_que_el_mejor
-laboratorio,1 variable de cámara elegida en cada partición,1 variable elegida en cada partición,50,0.0798171768707483,0.2795623915731564,0.8416348665558189,no
-laboratorio,1 variable de cámara elegida en cada partición,3 variables elegidas en cada partición,50,0.06726190476190476,0.14027247775930315,0.8416348665558189,no
-laboratorio,1 variable de cámara elegida en cada partición,LSTM,15,0.186281179138322,0.01293240658113136,0.11639165923018224,no
-laboratorio,1 variable de cámara elegida en cada partición,"Logística, variables de cámara",50,0.09241496598639456,0.05952006353421714,0.4761605082737371,no
-laboratorio,1 variable de cámara elegida en cada partición,Random Forest,50,0.0694812925170068,0.16708427205275278,0.8416348665558189,no
-laboratorio,1 variable de cámara elegida en cada partición,"Random Forest, variables de cámara",50,0.08007653061224489,0.14684211531885275,0.8416348665558189,no
-laboratorio,1 variable de cámara elegida en cada partición,Solo TUG,50,0.08747448979591836,0.24574354952759503,0.8416348665558189,no
-laboratorio,1 variable de cámara elegida en cada partición,Solo frecuencia dominante,50,-0.012334183673469388,0.4419580710299066,0.8416348665558189,no
-laboratorio,1 variable de cámara elegida en cada partición,XGBoost,50,0.10054421768707482,0.07575375191396994,0.5302762633977895,no
+laboratorio,Random Forest,1 variable de cámara elegida en cada partición,50,0.001679421768707483,0.9827772724649149,1.0,no
+laboratorio,Random Forest,1 variable elegida en cada partición,50,0.09348639455782312,0.08296184860417057,0.7466566374375351,no
+laboratorio,Random Forest,3 variables elegidas en cada partición,50,0.06799319727891157,0.22902124310287753,1.0,no
+laboratorio,Random Forest,LSTM,15,0.1318027210884354,0.10261060182635137,0.820884814610811,no
+laboratorio,Random Forest,"Logística, variables de cámara",50,0.08435374149659865,0.25985800060952924,1.0,no
+laboratorio,Random Forest,"Random Forest, variables de cámara",50,0.018681972789115653,0.7562654565924457,1.0,no
+laboratorio,Random Forest,Solo TUG,50,0.01886479591836734,0.7902456938727448,1.0,no
+laboratorio,Random Forest,Solo frecuencia dominante,50,-0.040131802721088426,0.5703677491909402,1.0,no
+laboratorio,Random Forest,XGBoost,50,0.033010204081632646,0.3816625573200332,1.0,no
 vida_diaria,"Variabilidad entre tramos, Random Forest",LSTM,15,0.005555555555555569,0.9673894384271995,1.0,no
 vida_diaria,"Variabilidad entre tramos, Random Forest",Random Forest,50,0.018750000000000017,0.7690629820630576,1.0,no
 vida_diaria,"Variabilidad entre tramos, Random Forest",Solo TUG,50,0.028541666666666677,0.7286244022668528,1.0,no

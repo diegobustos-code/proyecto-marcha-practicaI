@@ -7812,6 +7812,8 @@ a.anchor-link {
 </ol>
 <p><strong>Cómo se interpreta:</strong> el escenario original debe reproducir el artículo (comprobación). Si en los otros dos escenarios el AUC del modelo seleccionado cambia en menos de 0,03 y las conclusiones (mejor que el azar, no distinto del TUG, ningún modelo significativamente peor que el mejor) se mantienen, el artículo conserva sus cifras y agrega una frase con este resultado. Si cambian, se actualizan las cifras del artículo con el escenario <strong>fl017 corregido</strong>, que es el que aplica la misma regla que se usará en la Etapa 2.</p>
 <p><strong>Transparencia.</strong> Este notebook se probó una vez antes de subirlo al repositorio, para revisar que corriera. Después de esa prueba se cambió una sola cosa: la comparación del modelo seleccionado con el azar y con el TUG se amplió a la misma familia de cuatro pruebas del notebook 05b, para que el escenario original reprodujera sus valores de p. La regla de interpretación no se cambió.</p>
+<p><strong>Nota del 1 de diciembre de 2026.</strong> Con este resultado, el profesor guía aprobó excluir a fl017 del análisis principal (notebook 01c). Este notebook queda como análisis de sensibilidad y lee <code>labwalks_modelo_72.csv</code>, que conserva a las 72 personas.</p>
+<p><strong>Nota del 3 de diciembre de 2026.</strong> En su revisión del artículo del 2 de diciembre, el profesor guía agregó un cuarto escenario, <strong>fl017 con su ritmo contado</strong> (2,38 Hz, dentro del rango fisiológico), y recomendó usarlo como análisis principal. Los autores lo aceptamos: el notebook 01c ahora corrige la frecuencia de fl017 en vez de excluirla. Este notebook incluye los cuatro escenarios; el del ritmo contado es el análisis principal y los otros tres quedan como sensibilidad.</p>
 <p><strong>Productos:</strong> <code>resultados/revision_fl017_resumen.csv</code>, <code>resultados/revision_fl017_por_particion.csv</code> y <code>resultados/revision_fl017_pruebas.csv</code>.</p>
 </div>
 </div>
@@ -7883,7 +7885,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Ejecutado el 2026-11-30 22:10 | commit sin git | Python 3.14.6 | scikit-learn 1.9.0 | xgboost 3.4.1
+<pre>Ejecutado el 2026-12-03 17:23 | commit sin git | Python 3.14.6 | scikit-learn 1.9.0 | xgboost 3.4.1
 </pre>
 </div>
 </div>
@@ -7993,7 +7995,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">lab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROCESADOS</span> <span class="o">/</span> <span class="s2">"labwalks_modelo.csv"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># labwalks_modelo_72.csv conserva los valores originales del notebook 01 (sin corrección); los escenarios se arman desde ahí</span>
+<span class="n">ARCHIVO_72</span> <span class="o">=</span> <span class="n">PROCESADOS</span> <span class="o">/</span> <span class="s2">"labwalks_modelo_72.csv"</span>
+<span class="n">lab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ARCHIVO_72</span> <span class="k">if</span> <span class="n">ARCHIVO_72</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="n">PROCESADOS</span> <span class="o">/</span> <span class="s2">"labwalks_modelo.csv"</span><span class="p">)</span>
 <span class="n">completo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROCESADOS</span> <span class="o">/</span> <span class="s2">"labwalks_variables.csv"</span><span class="p">)</span>
 <span class="n">completo</span><span class="p">[</span><span class="s2">"clave"</span><span class="p">]</span> <span class="o">=</span> <span class="n">completo</span><span class="p">[</span><span class="s2">"registro"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 <span class="n">lab</span><span class="p">[</span><span class="s2">"clave"</span><span class="p">]</span> <span class="o">=</span> <span class="n">lab</span><span class="p">[</span><span class="s2">"registro"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
@@ -8012,8 +8016,12 @@ a.anchor-link {
 
 <span class="n">corregido</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">corregido</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">corregido</span><span class="p">[</span><span class="s2">"clave"</span><span class="p">]</span> <span class="o">==</span> <span class="n">PERSONA</span><span class="p">,</span> <span class="s2">"frec_dominante_hz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fila</span><span class="p">[</span><span class="s2">"frec_hz"</span><span class="p">]</span>
+<span class="n">contado</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">contado</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">contado</span><span class="p">[</span><span class="s2">"clave"</span><span class="p">]</span> <span class="o">==</span> <span class="n">PERSONA</span><span class="p">,</span> <span class="s2">"frec_dominante_hz"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fila</span><span class="p">[</span><span class="s2">"cadencia_pasos_min"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">60</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PERSONA</span><span class="si">}</span><span class="s2"> con su ritmo contado: </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">'cadencia_pasos_min'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> Hz (análisis principal desde el 03-12-2026)"</span><span class="p">)</span>
 <span class="n">ESCENARIOS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"original"</span><span class="p">:</span> <span class="n">base</span><span class="p">,</span>
+    <span class="s2">"fl017 ritmo contado"</span><span class="p">:</span> <span class="n">contado</span><span class="p">,</span>
     <span class="s2">"fl017 corregido"</span><span class="p">:</span> <span class="n">corregido</span><span class="p">,</span>
     <span class="s2">"sin fl017"</span><span class="p">:</span> <span class="n">base</span><span class="p">[</span><span class="n">base</span><span class="p">[</span><span class="s2">"clave"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">PERSONA</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
 <span class="p">}</span>
@@ -8033,7 +8041,9 @@ a.anchor-link {
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>fl017 en el notebook 06: original 1.294 Hz -&gt; corregida 2.612 Hz (cadencia contada 143 pasos/min)
 Caminatas corregidas por la regla en el notebook 06: 1 de 72
+fl017 con su ritmo contado: 2.381 Hz (análisis principal desde el 03-12-2026)
 original        : 72 personas (34 caen, 38 no caen)
+fl017 ritmo contado: 72 personas (34 caen, 38 no caen)
 fl017 corregido : 72 personas (34 caen, 38 no caen)
 sin fl017       : 71 personas (33 caen, 38 no caen)
 </pre>
@@ -8130,7 +8140,7 @@ que es igual o mayor que la de Holm para la variable con menor p.
 </tr>
 <tr>
 <th>1</th>
-<td>fl017 corregido</td>
+<td>fl017 ritmo contado</td>
 <td>1.801</td>
 <td>1.929</td>
 <td>-0.427</td>
@@ -8139,6 +8149,15 @@ que es igual o mayor que la de Holm para la variable con menor p.
 </tr>
 <tr>
 <th>2</th>
+<td>fl017 corregido</td>
+<td>1.801</td>
+<td>1.929</td>
+<td>-0.427</td>
+<td>0.002</td>
+<td>0.032</td>
+</tr>
+<tr>
+<th>3</th>
 <td>sin fl017</td>
 <td>1.782</td>
 <td>1.929</td>
@@ -8160,7 +8179,7 @@ que es igual o mayor que la de Holm para la variable con menor p.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Modelos-en-los-tres-escenarios">4. Modelos en los tres escenarios<a class="anchor-link" href="#4.-Modelos-en-los-tres-escenarios">¶</a></h2><p>Tarda unos minutos (Random Forest con 500 árboles en 50 particiones, tres veces).</p>
+<h2 id="4.-Modelos-en-los-tres-escenarios">4. Modelos en los tres escenarios<a class="anchor-link" href="#4.-Modelos-en-los-tres-escenarios">¶</a></h2><p>Tarda unos minutos (Random Forest con 500 árboles en 50 particiones, cuatro veces).</p>
 </div>
 </div>
 </div>
@@ -8209,6 +8228,7 @@ que es igual o mayor que la de Holm para la variable con menor p.
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Listo: original
+Listo: fl017 ritmo contado
 Listo: fl017 corregido
 Listo: sin fl017
 </pre>
@@ -8232,6 +8252,7 @@ Listo: sin fl017
 <span class="n">resumen</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">filas</span><span class="p">)</span>
 <span class="n">resumen</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RESULTADOS</span> <span class="o">/</span> <span class="s2">"revision_fl017_resumen.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">tabla_auc</span> <span class="o">=</span> <span class="n">resumen</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"modelo"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"escenario"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"auc"</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="nb">list</span><span class="p">(</span><span class="n">ESCENARIOS</span><span class="p">)]</span>
+<span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"cambio ritmo contado"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"fl017 ritmo contado"</span><span class="p">]</span> <span class="o">-</span> <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"original"</span><span class="p">]</span>
 <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"cambio corregido"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"fl017 corregido"</span><span class="p">]</span> <span class="o">-</span> <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"original"</span><span class="p">]</span>
 <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"cambio sin fl017"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"sin fl017"</span><span class="p">]</span> <span class="o">-</span> <span class="n">tabla_auc</span><span class="p">[</span><span class="s2">"original"</span><span class="p">]</span>
 <span class="n">tabla_auc</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -8266,13 +8287,17 @@ Listo: sin fl017
 <tr style="text-align: right;">
 <th>escenario</th>
 <th>original</th>
+<th>fl017 ritmo contado</th>
 <th>fl017 corregido</th>
 <th>sin fl017</th>
+<th>cambio ritmo contado</th>
 <th>cambio corregido</th>
 <th>cambio sin fl017</th>
 </tr>
 <tr>
 <th>modelo</th>
+<th></th>
+<th></th>
 <th></th>
 <th></th>
 <th></th>
@@ -8285,15 +8310,19 @@ Listo: sin fl017
 <th>Solo frecuencia dominante</th>
 <td>0.745</td>
 <td>0.716</td>
+<td>0.716</td>
 <td>0.741</td>
+<td>-0.029</td>
 <td>-0.029</td>
 <td>-0.004</td>
 </tr>
 <tr>
 <th>1 variable de cámara elegida en cada partición</th>
 <td>0.724</td>
+<td>0.674</td>
 <td>0.658</td>
 <td>0.729</td>
+<td>-0.049</td>
 <td>-0.065</td>
 <td>0.005</td>
 </tr>
@@ -8301,7 +8330,9 @@ Listo: sin fl017
 <th>Random Forest (14 variables)</th>
 <td>0.677</td>
 <td>0.676</td>
+<td>0.676</td>
 <td>0.659</td>
+<td>-0.000</td>
 <td>-0.000</td>
 <td>-0.017</td>
 </tr>
@@ -8309,7 +8340,9 @@ Listo: sin fl017
 <th>Random Forest, variables de cámara</th>
 <td>0.662</td>
 <td>0.657</td>
+<td>0.657</td>
 <td>0.649</td>
+<td>-0.004</td>
 <td>-0.004</td>
 <td>-0.013</td>
 </tr>
@@ -8317,7 +8350,9 @@ Listo: sin fl017
 <th>Solo TUG</th>
 <td>0.657</td>
 <td>0.657</td>
+<td>0.657</td>
 <td>0.641</td>
+<td>0.000</td>
 <td>0.000</td>
 <td>-0.016</td>
 </tr>
@@ -8325,7 +8360,9 @@ Listo: sin fl017
 <th>3 variables elegidas en cada partición</th>
 <td>0.649</td>
 <td>0.608</td>
+<td>0.608</td>
 <td>0.662</td>
+<td>-0.041</td>
 <td>-0.041</td>
 <td>0.012</td>
 </tr>
@@ -8333,23 +8370,29 @@ Listo: sin fl017
 <th>XGBoost (14 variables)</th>
 <td>0.644</td>
 <td>0.643</td>
+<td>0.643</td>
 <td>0.628</td>
+<td>-0.001</td>
 <td>-0.001</td>
 <td>-0.016</td>
 </tr>
 <tr>
 <th>Logística, variables de cámara</th>
 <td>0.633</td>
+<td>0.592</td>
 <td>0.575</td>
 <td>0.636</td>
+<td>-0.041</td>
 <td>-0.058</td>
 <td>0.003</td>
 </tr>
 <tr>
 <th>1 variable elegida en cada partición</th>
 <td>0.623</td>
+<td>0.583</td>
 <td>0.587</td>
 <td>0.649</td>
+<td>-0.040</td>
 <td>-0.036</td>
 <td>0.026</td>
 </tr>
@@ -8398,6 +8441,8 @@ Listo: sin fl017
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>original         | 1 variable de cámara elegida en cada partición: frecuencia dominante en 46 de 50; más elegida -&gt; frec_dominante_hz (46)
 original         | 1 variable elegida en cada partición: frecuencia dominante en 28 de 50; más elegida -&gt; frec_dominante_hz (28)
+fl017 ritmo contado | 1 variable de cámara elegida en cada partición: frecuencia dominante en 39 de 50; más elegida -&gt; frec_dominante_hz (39)
+fl017 ritmo contado | 1 variable elegida en cada partición: frecuencia dominante en 8 de 50; más elegida -&gt; rms_acc_ap (23)
 fl017 corregido  | 1 variable de cámara elegida en cada partición: frecuencia dominante en 15 de 50; más elegida -&gt; tiempo_zancada_s (23)
 fl017 corregido  | 1 variable elegida en cada partición: frecuencia dominante en 5 de 50; más elegida -&gt; rms_acc_ap (25)
 sin fl017        | 1 variable de cámara elegida en cada partición: frecuencia dominante en 41 de 50; más elegida -&gt; frec_dominante_hz (41)
@@ -8522,23 +8567,23 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 </tr>
 <tr>
 <th>11</th>
-<td>fl017 corregido</td>
+<td>fl017 ritmo contado</td>
 <td>seleccionado vs azar</td>
-<td>0.158</td>
-<td>0.047</td>
-<td>0.142</td>
+<td>0.174</td>
+<td>0.021</td>
+<td>0.063</td>
 </tr>
 <tr>
 <th>12</th>
-<td>fl017 corregido</td>
+<td>fl017 ritmo contado</td>
 <td>seleccionado vs Solo TUG</td>
-<td>0.001</td>
-<td>0.992</td>
-<td>0.992</td>
+<td>0.017</td>
+<td>0.846</td>
+<td>0.891</td>
 </tr>
 <tr>
 <th>13</th>
-<td>fl017 corregido</td>
+<td>fl017 ritmo contado</td>
 <td>frecuencia dominante vs azar</td>
 <td>0.216</td>
 <td>0.002</td>
@@ -8546,7 +8591,7 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 </tr>
 <tr>
 <th>14</th>
-<td>fl017 corregido</td>
+<td>fl017 ritmo contado</td>
 <td>frecuencia dominante vs Solo TUG</td>
 <td>0.059</td>
 <td>0.446</td>
@@ -8554,6 +8599,38 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 </tr>
 <tr>
 <th>22</th>
+<td>fl017 corregido</td>
+<td>seleccionado vs azar</td>
+<td>0.158</td>
+<td>0.047</td>
+<td>0.142</td>
+</tr>
+<tr>
+<th>23</th>
+<td>fl017 corregido</td>
+<td>seleccionado vs Solo TUG</td>
+<td>0.001</td>
+<td>0.992</td>
+<td>0.992</td>
+</tr>
+<tr>
+<th>24</th>
+<td>fl017 corregido</td>
+<td>frecuencia dominante vs azar</td>
+<td>0.216</td>
+<td>0.002</td>
+<td>0.007</td>
+</tr>
+<tr>
+<th>25</th>
+<td>fl017 corregido</td>
+<td>frecuencia dominante vs Solo TUG</td>
+<td>0.059</td>
+<td>0.446</td>
+<td>0.891</td>
+</tr>
+<tr>
+<th>33</th>
 <td>sin fl017</td>
 <td>seleccionado vs azar</td>
 <td>0.229</td>
@@ -8561,7 +8638,7 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 <td>0.016</td>
 </tr>
 <tr>
-<th>23</th>
+<th>34</th>
 <td>sin fl017</td>
 <td>seleccionado vs Solo TUG</td>
 <td>0.087</td>
@@ -8569,7 +8646,7 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 <td>0.356</td>
 </tr>
 <tr>
-<th>24</th>
+<th>35</th>
 <td>sin fl017</td>
 <td>frecuencia dominante vs azar</td>
 <td>0.241</td>
@@ -8577,7 +8654,7 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 <td>0.011</td>
 </tr>
 <tr>
-<th>25</th>
+<th>36</th>
 <td>sin fl017</td>
 <td>frecuencia dominante vs Solo TUG</td>
 <td>0.100</td>
@@ -8622,9 +8699,10 @@ sin fl017        | 1 variable elegida en cada partición: frecuencia dominante e
 
 p de Holm mínima frente al mejor, por escenario:
 escenario
-original           1.000
-fl017 corregido    0.804
-sin fl017          0.417
+original               1.000
+fl017 ritmo contado    0.581
+fl017 corregido        0.804
+sin fl017              0.417
 </pre>
 </div>
 </div>
@@ -8732,6 +8810,15 @@ sin fl017          0.417
 </tr>
 <tr>
 <th>1</th>
+<td>fl017 ritmo contado</td>
+<td>0.797</td>
+<td>0.474</td>
+<td>1.928</td>
+<td>2.381</td>
+<td>sin riesgo (mal clasificada)</td>
+</tr>
+<tr>
+<th>2</th>
 <td>fl017 corregido</td>
 <td>0.788</td>
 <td>0.479</td>
@@ -8740,7 +8827,7 @@ sin fl017          0.417
 <td>sin riesgo (mal clasificada)</td>
 </tr>
 <tr>
-<th>2</th>
+<th>3</th>
 <td>sin fl017</td>
 <td>0.779</td>
 <td>0.518</td>
@@ -8788,14 +8875,14 @@ sin fl017          0.417
           <span class="sa">f</span><span class="s2">"vs azar p Holm </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">pa</span><span class="p">[</span><span class="s1">'p_holm'</span><span class="p">],</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">; vs TUG p Holm </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">pt</span><span class="p">[</span><span class="s1">'p_holm'</span><span class="p">],</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">; "</span>
           <span class="sa">f</span><span class="s2">"Mann-Whitney r = </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s1">'r'</span><span class="p">])</span><span class="si">}</span><span class="s2">, p = </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s1">'p'</span><span class="p">],</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">; umbral </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="s1">'umbral_hz'</span><span class="p">])</span><span class="si">}</span><span class="s2"> Hz, "</span>
           <span class="sa">f</span><span class="s2">"sensibilidad </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="s1">'sensibilidad'</span><span class="p">])</span><span class="si">}</span><span class="s2">, especificidad </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="s1">'especificidad'</span><span class="p">])</span><span class="si">}</span><span class="s2">; fl017: </span><span class="si">{</span><span class="n">u</span><span class="p">[</span><span class="s1">'fl017_queda'</span><span class="p">]</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
-<span class="n">cambio</span> <span class="o">=</span> <span class="p">(</span><span class="n">tabla_auc</span><span class="p">[[</span><span class="s2">"cambio corregido"</span><span class="p">,</span> <span class="s2">"cambio sin fl017"</span><span class="p">]]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">cambio</span> <span class="o">=</span> <span class="p">(</span><span class="n">tabla_auc</span><span class="p">[[</span><span class="s2">"cambio ritmo contado"</span><span class="p">,</span> <span class="s2">"cambio corregido"</span><span class="p">,</span> <span class="s2">"cambio sin fl017"</span><span class="p">]]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mayor cambio de AUC respecto del original en cualquier modelo: </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">cambio</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">cambio_sel</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"fl017 corregido"</span><span class="p">,</span> <span class="n">SELECCIONADO</span><span class="p">),</span> <span class="s2">"auc"</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"original"</span><span class="p">,</span> <span class="n">SELECCIONADO</span><span class="p">),</span> <span class="s2">"auc"</span><span class="p">])</span>
 <span class="n">p_azar</span> <span class="o">=</span> <span class="p">{</span><span class="n">esc</span><span class="p">:</span> <span class="n">pruebas</span><span class="p">[(</span><span class="n">pruebas</span><span class="p">[</span><span class="s2">"escenario"</span><span class="p">]</span> <span class="o">==</span> <span class="n">esc</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">pruebas</span><span class="p">[</span><span class="s2">"prueba"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"seleccionado vs azar"</span><span class="p">)][</span><span class="s2">"p_holm"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
           <span class="k">for</span> <span class="n">esc</span> <span class="ow">in</span> <span class="n">ESCENARIOS</span><span class="p">}</span>
 <span class="n">se_mantiene</span> <span class="o">=</span> <span class="n">cambio_sel</span> <span class="o">&lt;</span> <span class="mf">0.03</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">((</span><span class="n">p</span> <span class="o">&lt;</span> <span class="n">ALFA</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">p_azar</span><span class="p">[</span><span class="s2">"original"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">ALFA</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">p_azar</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cambio del AUC del seleccionado con fl017 corregido: </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">cambio_sel</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s2">; "</span>
-      <span class="sa">f</span><span class="s2">"¿mejor que el azar en los tres escenarios? </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">p_azar</span><span class="o">.</span><span class="n">items</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+      <span class="sa">f</span><span class="s2">"¿mejor que el azar en cada escenario? </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">fmt</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">p_azar</span><span class="o">.</span><span class="n">items</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Según la regla escrita al inicio:"</span><span class="p">,</span>
       <span class="s2">"el artículo conserva sus cifras y agrega una frase."</span> <span class="k">if</span> <span class="n">se_mantiene</span> <span class="k">else</span>
       <span class="s2">"el resultado CAMBIA; hay que actualizar las cifras del artículo con el escenario 'fl017 corregido' "</span>
@@ -8813,13 +8900,48 @@ sin fl017          0.417
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>* original: seleccionado AUC 0,72 (IC 95 % 0,57 a 0,88); frecuencia dominante sola 0,75; RF 0,68; XGBoost 0,64; vs azar p Holm 0,017; vs TUG p Holm 0,467; Mann-Whitney r = -0,49, p = 0,0004; umbral 1,92 Hz, sensibilidad 0,78, especificidad 0,54; fl017: riesgo.
+* fl017 ritmo contado: seleccionado AUC 0,67 (IC 95 % 0,53 a 0,82); frecuencia dominante sola 0,72; RF 0,68; XGBoost 0,64; vs azar p Holm 0,063; vs TUG p Holm 0,891; Mann-Whitney r = -0,43, p = 0,0019; umbral 1,93 Hz, sensibilidad 0,80, especificidad 0,47; fl017: sin riesgo (mal clasificada).
 * fl017 corregido: seleccionado AUC 0,66 (IC 95 % 0,50 a 0,81); frecuencia dominante sola 0,72; RF 0,68; XGBoost 0,64; vs azar p Holm 0,142; vs TUG p Holm 0,992; Mann-Whitney r = -0,43, p = 0,0019; umbral 1,92 Hz, sensibilidad 0,79, especificidad 0,48; fl017: sin riesgo (mal clasificada).
 * sin fl017: seleccionado AUC 0,73 (IC 95 % 0,57 a 0,89); frecuencia dominante sola 0,74; RF 0,66; XGBoost 0,63; vs azar p Holm 0,016; vs TUG p Holm 0,356; Mann-Whitney r = -0,47, p = 0,0007; umbral 1,92 Hz, sensibilidad 0,78, especificidad 0,52; fl017: no está.
 
 Mayor cambio de AUC respecto del original en cualquier modelo: 0,065
-Cambio del AUC del seleccionado con fl017 corregido: 0,065; ¿mejor que el azar en los tres escenarios? original: 0,017, fl017 corregido: 0,142, sin fl017: 0,016
+Cambio del AUC del seleccionado con fl017 corregido: 0,065; ¿mejor que el azar en cada escenario? original: 0,017, fl017 ritmo contado: 0,063, fl017 corregido: 0,142, sin fl017: 0,016
 Según la regla escrita al inicio: el resultado CAMBIA; hay que actualizar las cifras del artículo con el escenario 'fl017 corregido' (los análisis de los notebooks 05, 05b y 05c que usan la frecuencia dominante se repiten con ese valor).
 </pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ef319de4-4be6-4d7d-b7fd-650f028fe644">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Interpretación</span>
+
+<span class="n">Desde</span> <span class="n">el</span> <span class="mi">03</span><span class="o">-</span><span class="mi">12</span><span class="o">-</span><span class="mi">2026</span><span class="p">,</span> <span class="n">el</span> <span class="n">análisis</span> <span class="n">principal</span> <span class="n">usa</span> <span class="n">a</span> <span class="n">fl017</span> <span class="n">con</span> <span class="n">su</span> <span class="n">ritmo</span> <span class="n">contado</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">38</span> <span class="n">Hz</span><span class="p">),</span> <span class="n">como</span> <span class="n">eligió</span> <span class="n">el</span> <span class="n">profesor</span> <span class="n">guía</span> <span class="p">(</span><span class="n">opción</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span> <span class="n">La</span> <span class="n">conclusión</span> <span class="n">automática</span> <span class="n">de</span> <span class="n">la</span> <span class="n">celda</span> <span class="n">anterior</span> <span class="n">nombra</span> <span class="n">el</span> <span class="n">escenario</span> <span class="s2">"fl017 corregido"</span> <span class="n">porque</span> <span class="n">la</span> <span class="n">regla</span> <span class="n">se</span> <span class="n">escribió</span> <span class="n">el</span> <span class="mi">30</span><span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="n">cuando</span> <span class="n">todavía</span> <span class="n">no</span> <span class="n">existía</span> <span class="n">el</span> <span class="n">escenario</span> <span class="k">del</span> <span class="n">ritmo</span> <span class="n">contado</span><span class="o">.</span> <span class="n">No</span> <span class="n">hay</span> <span class="n">que</span> <span class="n">seguirla</span> <span class="n">al</span> <span class="n">pie</span> <span class="n">de</span> <span class="n">la</span> <span class="n">letra</span><span class="p">:</span> <span class="n">las</span> <span class="n">cifras</span> <span class="k">del</span> <span class="n">artículo</span> <span class="n">son</span> <span class="n">las</span> <span class="k">del</span> <span class="n">escenario</span> <span class="s2">"fl017 ritmo contado"</span><span class="o">.</span> <span class="n">Los</span> <span class="n">dos</span> <span class="n">escenarios</span> <span class="n">dan</span> <span class="n">casi</span> <span class="n">lo</span> <span class="n">mismo</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">67</span> <span class="n">y</span> <span class="mi">0</span><span class="p">,</span><span class="mi">66</span><span class="p">),</span> <span class="n">y</span> <span class="n">en</span> <span class="n">ninguno</span> <span class="n">el</span> <span class="n">modelo</span> <span class="n">seleccionado</span> <span class="n">supera</span> <span class="n">al</span> <span class="n">azar</span> <span class="n">tras</span> <span class="n">Holm</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">063</span> <span class="n">y</span> <span class="mi">0</span><span class="p">,</span><span class="mi">142</span><span class="p">)</span><span class="o">.</span>
+
+<span class="n">Todo</span> <span class="n">depende</span> <span class="n">de</span> <span class="n">cómo</span> <span class="n">se</span> <span class="n">trate</span> <span class="n">a</span> <span class="n">esta</span> <span class="n">sola</span> <span class="n">persona</span><span class="p">:</span>
+
+<span class="n">Con</span> <span class="n">su</span> <span class="n">valor</span> <span class="n">original</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">29</span> <span class="n">Hz</span><span class="p">,</span> <span class="n">un</span> <span class="n">ritmo</span> <span class="n">lento</span><span class="p">)</span> <span class="n">o</span> <span class="n">sin</span> <span class="n">ella</span><span class="p">,</span> <span class="n">el</span> <span class="n">modelo</span> <span class="n">seleccionado</span> <span class="n">supera</span> <span class="n">al</span> <span class="n">azar</span> <span class="p">(</span><span class="n">p</span> <span class="n">de</span> <span class="n">Holm</span> <span class="mi">0</span><span class="p">,</span><span class="mi">017</span> <span class="n">y</span> <span class="mi">0</span><span class="p">,</span><span class="mi">016</span><span class="p">)</span> <span class="n">y</span> <span class="n">elige</span> <span class="n">la</span> <span class="n">frecuencia</span> <span class="n">dominante</span> <span class="n">en</span> <span class="mi">46</span> <span class="n">y</span> <span class="mi">41</span> <span class="n">de</span> <span class="mi">50</span> <span class="n">particiones</span><span class="o">.</span>
+<span class="n">Con</span> <span class="n">un</span> <span class="n">valor</span> <span class="n">que</span> <span class="n">describe</span> <span class="n">su</span> <span class="n">ritmo</span> <span class="n">real</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">38</span> <span class="n">o</span> <span class="mi">2</span><span class="p">,</span><span class="mi">61</span> <span class="n">Hz</span><span class="p">),</span> <span class="n">fl017</span> <span class="n">pasa</span> <span class="n">a</span> <span class="n">ser</span> <span class="n">una</span> <span class="n">persona</span> <span class="n">que</span> <span class="n">cae</span> <span class="n">con</span> <span class="n">un</span> <span class="n">ritmo</span> <span class="n">rápido</span><span class="o">.</span> <span class="n">La</span> <span class="n">frecuencia</span> <span class="n">dominante</span> <span class="n">pierde</span> <span class="n">fuerza</span> <span class="n">y</span> <span class="n">se</span> <span class="n">elige</span> <span class="n">en</span> <span class="mi">39</span> <span class="n">y</span> <span class="mi">15</span> <span class="n">de</span> <span class="mi">50</span> <span class="n">particiones</span><span class="o">.</span>
+
+<span class="n">Lo</span> <span class="n">que</span> <span class="n">se</span> <span class="n">mantiene</span> <span class="n">en</span> <span class="n">los</span> <span class="n">cuatro</span> <span class="n">escenarios</span><span class="p">:</span>
+
+<span class="n">La</span> <span class="n">frecuencia</span> <span class="n">dominante</span> <span class="n">fija</span> <span class="n">supera</span> <span class="n">al</span> <span class="n">azar</span> <span class="p">(</span><span class="n">p</span> <span class="n">de</span> <span class="n">Holm</span> <span class="n">entre</span> <span class="mi">0</span><span class="p">,</span><span class="mi">002</span> <span class="n">y</span> <span class="mi">0</span><span class="p">,</span><span class="mi">011</span><span class="p">)</span><span class="o">.</span>
+<span class="n">Random</span> <span class="n">Forest</span><span class="p">,</span> <span class="n">XGBoost</span> <span class="n">y</span> <span class="n">el</span> <span class="n">TUG</span> <span class="n">casi</span> <span class="n">no</span> <span class="n">cambian</span><span class="o">.</span>
+<span class="n">Ningún</span> <span class="n">modelo</span> <span class="n">es</span> <span class="n">significativamente</span> <span class="n">peor</span> <span class="n">que</span> <span class="n">el</span> <span class="n">mejor</span><span class="o">.</span>
+<span class="n">La</span> <span class="n">sensibilidad</span> <span class="n">y</span> <span class="n">la</span> <span class="n">especificidad</span> <span class="n">se</span> <span class="n">mueven</span> <span class="n">poco</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">78</span> <span class="n">a</span> <span class="mi">0</span><span class="p">,</span><span class="mi">80</span> <span class="n">y</span> <span class="mi">0</span><span class="p">,</span><span class="mi">47</span> <span class="n">a</span> <span class="mi">0</span><span class="p">,</span><span class="mi">54</span><span class="p">)</span><span class="o">.</span>
+
+<span class="n">Con</span> <span class="n">su</span> <span class="n">ritmo</span> <span class="n">real</span><span class="p">,</span> <span class="n">fl017</span> <span class="n">queda</span> <span class="n">clasificada</span> <span class="n">sin</span> <span class="n">riesgo</span><span class="p">,</span> <span class="n">aunque</span> <span class="n">cae</span><span class="o">.</span>
+
+<span class="n">El</span> <span class="n">umbral</span> <span class="n">en</span> <span class="n">Hz</span> <span class="n">de</span> <span class="n">esta</span> <span class="n">tabla</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">93</span> <span class="n">Hz</span> <span class="n">con</span> <span class="n">el</span> <span class="n">ritmo</span> <span class="n">contado</span><span class="p">)</span> <span class="n">es</span> <span class="n">la</span> <span class="n">mediana</span> <span class="n">de</span> <span class="n">los</span> <span class="n">umbrales</span> <span class="n">elegidos</span> <span class="n">sin</span> <span class="n">mirar</span> <span class="n">la</span> <span class="n">prueba</span><span class="o">.</span> <span class="n">El</span> <span class="mi">1</span><span class="p">,</span><span class="mi">94</span> <span class="n">Hz</span> <span class="k">del</span> <span class="mi">05</span><span class="n">b</span> <span class="n">es</span> <span class="n">el</span> <span class="n">umbral</span> <span class="k">del</span> <span class="n">modelo</span> <span class="n">final</span> <span class="k">del</span> <span class="mf">05.</span> <span class="n">Difieren</span> <span class="n">en</span> <span class="n">una</span> <span class="n">centésima</span> <span class="n">y</span> <span class="n">los</span> <span class="n">dos</span> <span class="n">quedan</span> <span class="n">en</span> <span class="n">la</span> <span class="n">media</span> <span class="n">de</span> <span class="n">quienes</span> <span class="n">no</span> <span class="n">caen</span><span class="o">.</span>
+
+<span class="n">Nota</span><span class="p">:</span> <span class="n">la</span> <span class="n">comprobación</span> <span class="n">de</span> <span class="n">la</span> <span class="n">columna</span> <span class="s2">"original"</span> <span class="n">corresponde</span> <span class="n">ahora</span> <span class="n">a</span> <span class="n">la</span> <span class="n">Tabla</span> <span class="n">V</span> <span class="k">del</span> <span class="n">artículo</span> <span class="p">(</span><span class="n">versión</span> <span class="mi">9</span><span class="p">),</span> <span class="n">no</span> <span class="n">a</span> <span class="n">la</span> <span class="n">Tabla</span> <span class="n">III</span><span class="o">.</span>
+</pre></div>
 </div>
 </div>
 </div>
