@@ -331,6 +331,13 @@ El profesor guía aprobó sacar del análisis principal la caminata de fl017, co
 - En las 9 restantes, el sesgo fue −0,036 Hz (−2,2 pasos/min) y los límites de acuerdo, de −0,082 a 0,010 Hz. El video subestimó la cadencia en las 9, probablemente por los 10 cuadros por segundo de la base.
 - No es una comparación formal: los criterios se fijaron después de esta prueba.
 
+### Revisión del protocolo del piloto (02-12-2026)
+
+- El profesor guía aprobó la base del protocolo y pidió pruebas clínicas estandarizadas, más datos de cada persona, signos vitales con criterios de suspensión y un kinesiólogo en todas las sesiones.
+- Protocolo, versión 3: objetivo del proyecto al inicio; 10MWT (10 m centrales del pasillo), SPPB con el 5xSTS registrado por la IMU, estación unipodal del EMPAM, Short FES-I y MMSE abreviado del EMPAM; estatura, peso, largo de pierna, ayuda técnica, calzado y medicamentos; TUG como tiempo continuo con los rangos del EMPAM; nuevo orden (la caminata de 1 minuto justo después de la familiarización, dos pasadas en vez de tres, el 5xSTS al final) con descansos y escala de Borg; y una tabla con los valores de referencia de cada prueba y sus fuentes. Hoja de registro aparte.
+- Plan, versión 7: las pruebas clínicas se usan como validez concurrente (Spearman con intervalo de confianza), no como entradas del modelo. El umbral de 1,93 Hz se sigue aplicando a la caminata completa, como en la Etapa 1, y la frecuencia sin giros se calcula aparte para comparar.
+- Pendiente en el software: TUG instrumentado, detección de giros, 5xSTS con la IMU e informe para Kinesiología. La app de Windows ya tiene las condiciones para nombrar cada prueba (tug, sppb_equilibrio, tau, sppb_marcha_4m, 5xsts).
+
 ### Semanas 12-13 · Sub-etapa 1.5: artículo
 
 **Avanzado**
@@ -377,9 +384,9 @@ La bibliografía completa del estado del arte (34 fuentes) está en el documento
 
 ## Etapa 2: validación de la cámara contra una IMU (en preparación)
 
-- [Plan detallado de la Etapa 2, versión 6](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v6.pdf) (01-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más las cifras sin fl017. Las versiones 1 a 5 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
+- [Plan detallado de la Etapa 2, versión 7](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v7.pdf) (02-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más las cifras sin fl017 (versión 6) y su revisión del protocolo del piloto del 02-12 (versión 7). Las versiones 1 a 6 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
   Los criterios de concordancia (sección 4) quedaron fijados antes de medir y no se cambiarán después de ver los datos.
-- [Protocolo de preparación de la sesión con adultos mayores](Informes/Protocolo_preparacion_sesion_adultos_mayores.pdf), versión 2 (anexo del plan).
+- [Protocolo de la sesión con adultos mayores, versión 3](Informes/Protocolo_sesion_adultos_mayores_v3.pdf) (anexo del plan) y su [hoja de registro](Informes/Hoja_registro_sesion_v1.pdf). La versión 2 está en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
 - Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el Comité de Bioética Institucional y el profesor guía lo aprueben.
 - El firmware de la IMU y las aplicaciones de registro y procesamiento están en un repositorio aparte.
 
