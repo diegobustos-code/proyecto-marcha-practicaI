@@ -235,6 +235,7 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 - **Umbral elegido sin mirar la prueba:** sensibilidad 0,78 y especificidad 0,54 (con el umbral del notebook 05: 0,81 y 0,48). Matriz de confusión promedio: de 34 personas que caen, 26,6 detectadas; de 38 que no caen, 17,5 marcadas como riesgo.
 - **Calibración:** puntaje de Brier 0,216, frente a 0,249 de un modelo que siempre predice la proporción de caedores.
 - Se fijaron las versiones en `requirements.txt` (13 paquetes; Python 3.14.6, scikit-learn 1.9.0, XGBoost 3.4.1).
+- **Reproducibilidad de XGBoost:** aun con la misma semilla, su AUC puede variar en unas ±0,01 entre computadores, porque reparte el cálculo entre los núcleos del procesador. En la ejecución independiente del profesor guía (04-12-2026) dio 0,635, frente a 0,643 en el repositorio, sin cambiar ninguna conclusión (sigue bajo Random Forest y sin diferencia significativa). Todas las demás cifras se reprodujeron exactamente.
 
 **Correcciones de los informes (03-11-2026)**
 - **1.1 (versión 2):** método de búsqueda (falta completar bases, palabras clave y fechas), cinco estudios experimentales más (Buisseret 2020, Wang 2023, Robles Cruz 2024, Neira Álvarez 2024 y Askhatova 2026), nueva Tabla II con datos, validación y métricas de cada estudio, cifra de caídas en Chile (SABE, Santiago 34,0 %), aclaración de 71 y 73 personas en LTMM, G-STRIDE como base para validación externa, Barry *et al.* en lugar de Bargiotas *et al.* para el TUG y corrección de la promesa de calcular largo de zancada y velocidad.
@@ -360,6 +361,12 @@ El profesor guía observó que excluir a fl017 favorecía el resultado, porque e
 - 05d: el AUC del modelo seleccionado va de 0,66 a 0,73 según cómo se trate a fl017.
 - Plan de la Etapa 2, versión 8.1, y protocolo, versión 4.1: el umbral pasa a 1,94 Hz; el diseño no cambia.
 
+### Revisión del 04-12-2026 (artículo v9.1, plan v8.1 y protocolo v4.1)
+
+- **Artículo:** el profesor guía lo considera aprobable y reprodujo en su computador todas las cifras de 01c, 03, 05, 05b, 05c y 05d (XGBoost varió 0,008, ver la nota sobre reproducibilidad). Versión 9.2: resumen de menos de 250 palabras, financiamiento escrito y la nota sobre XGBoost en métodos. Quedan por definir el autor de correspondencia, la revista, cómo escribir el nombre del profesor guía y, tras la aprobación, el DOI de Zenodo.
+- **Plan, versión 8.2:** la base del metrónomo queda con las cifras del notebook 07 (12 estimaciones, 3 errores gruesos, sesgo −0,036 Hz y límites de −0,082 a 0,010 Hz, sin ICC); la caminata de 1 minuto con cámara exige tramos rectos de al menos 6 s y 24 s en total; el párrafo de la versión 6 se marca como reemplazado; y la 2.1 deja tiempo para programar las funciones nuevas del software.
+- **Protocolo, versión 4.2, y hoja de registro, versión 3:** rangos del TUG sin huecos (normal hasta 10,0 s; riesgo leve a moderado sobre 10,0 y hasta 20,0 s; alto riesgo sobre 20,0 s) y un solo corte de 5 s para la estación unipodal; el kinesiólogo confirma el orden y los descansos.
+
 ### Semanas 12-13 · Sub-etapa 1.5: artículo
 
 **Avanzado**
@@ -407,9 +414,9 @@ La bibliografía completa del estado del arte (34 fuentes) está en el documento
 
 ## Etapa 2: validación de la cámara contra una IMU (en preparación)
 
-- [Plan detallado de la Etapa 2, versión 8.1](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v8.1.pdf) (03-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más su revisión del protocolo del piloto del 02-12 (versión 7) y las cifras con fl017 corregido (versión 8; la 8.1 solo corrige la versión del protocolo citada en el anexo). Las versiones 1 a 8 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
+- [Plan detallado de la Etapa 2, versión 8.2](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v8.2.pdf) (04-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más su revisión del protocolo del piloto del 02-12 (versión 7), las cifras con fl017 corregido (versión 8) y su revisión del 04-12 (versión 8.2: cifras del notebook 07, mínimo de tramos rectos y tiempo para programar). Las versiones 1 a 8.1 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
   Los criterios de concordancia (sección 4) quedaron fijados antes de medir y no se cambiarán después de ver los datos.
-- [Protocolo de la sesión con adultos mayores, versión 4.1](Informes/Protocolo_sesion_adultos_mayores_v4.1.pdf) (anexo del plan; respecto de la versión 3 solo cambia el umbral a 1,94 Hz, y la 4.1 corrige una errata de la 4) y su [hoja de registro, versión 2](Informes/Hoja_registro_sesion_v2.pdf). Las versiones anteriores del protocolo y la hoja de registro v1 están en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
+- [Protocolo de la sesión con adultos mayores, versión 4.2](Informes/Protocolo_sesion_adultos_mayores_v4.2.pdf) (anexo del plan; umbral de 1,94 Hz, rangos del TUG y de la estación unipodal sin huecos) y su [hoja de registro, versión 3](Informes/Hoja_registro_sesion_v3.pdf). Las versiones anteriores del protocolo y de la hoja de registro están en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
 - Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el Comité de Bioética Institucional y el profesor guía lo aprueben.
 - El firmware de la IMU y las aplicaciones de registro y procesamiento están en un repositorio aparte.
 
