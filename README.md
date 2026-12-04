@@ -358,7 +358,7 @@ El profesor guía observó que excluir a fl017 favorecía el resultado, porque e
 - Umbral del modelo final 1,94 Hz (el umbral elegido sin mirar la prueba queda en 1,93 Hz en promedio): sensibilidad 0,80 y especificidad 0,47. Velocidad sola 0,67.
 - Control de duración (05c, 24 s): la frecuencia dominante deja de ser significativa (p de Holm 0,12) y la duración sola llega a 0,74. La duración explica al menos parte del resultado.
 - 05d: el AUC del modelo seleccionado va de 0,66 a 0,73 según cómo se trate a fl017.
-- Plan de la Etapa 2, versión 8, y protocolo, versión 4: el umbral pasa a 1,94 Hz; el diseño no cambia.
+- Plan de la Etapa 2, versión 8.1, y protocolo, versión 4.1: el umbral pasa a 1,94 Hz; el diseño no cambia.
 
 ### Semanas 12-13 · Sub-etapa 1.5: artículo
 
@@ -369,7 +369,7 @@ El profesor guía observó que excluir a fl017 favorecía el resultado, porque e
 
 - La versión 7 (01-12-2026) responde a la revisión del 30-11: revisa a Weiss *et al.* en el original (la columna "6 Months Fall" son las caídas de los seis meses *previos*; el seguimiento prospectivo de seis meses no está en LTMM), agrega el análisis de fl017, rehace la figura 2 en tres paneles, explica en una nota por qué XGBoost aparece con 0,64 y 0,67, deja solo a Barry *et al.* como cita del TUG, cambia el título y completa autoría, financiamiento, conflictos de interés y la declaración de uso de IA. Sigue sin subirse hasta que el profesor apruebe los puntos 1 y 2 de su revisión.
 - La versión 8 (01-12-2026) deja fuera la caminata de fl017 con el criterio del notebook 01c, actualiza todas las cifras a 71 personas y agrega una sección de métodos sobre la exclusión y una tabla con los tres escenarios. La exclusión se declara como decisión posterior a ver los datos.
-- La versión 9 (03-12-2026) responde a la revisión de la versión 8: vuelve a las 72 personas con fl017 corregido al ritmo contado (opción A del profesor), título más corto, datos del profesor guía en la nota de autores (departamento, correo y ORCID), tabla con los cuatro escenarios de fl017 y nueva lectura del control de duración. Faltan por definir la revista, el autor de correspondencia y el DOI de Zenodo.
+- La versión 9 (03-12-2026; la 9.1 deja la afiliación como la pidió el profesor guía: Universidad Nacional Andrés Bello, Santiago de Chile) responde a la revisión de la versión 8: vuelve a las 72 personas con fl017 corregido al ritmo contado (opción A del profesor), título más corto, datos del profesor guía en la nota de autores (departamento, correo y ORCID), tabla con los cuatro escenarios de fl017 y nueva lectura del control de duración. Faltan por definir la revista, el autor de correspondencia y el DOI de Zenodo.
 
 **Pendiente**
 - Revisión de la versión 9 del artículo por el profesor guía.
@@ -407,9 +407,9 @@ La bibliografía completa del estado del arte (34 fuentes) está en el documento
 
 ## Etapa 2: validación de la cámara contra una IMU (en preparación)
 
-- [Plan detallado de la Etapa 2, versión 8](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v8.pdf) (03-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más su revisión del protocolo del piloto del 02-12 (versión 7) y las cifras con fl017 corregido (versión 8). Las versiones 1 a 7 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
+- [Plan detallado de la Etapa 2, versión 8.1](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v8.1.pdf) (03-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más su revisión del protocolo del piloto del 02-12 (versión 7) y las cifras con fl017 corregido (versión 8; la 8.1 solo corrige la versión del protocolo citada en el anexo). Las versiones 1 a 8 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
   Los criterios de concordancia (sección 4) quedaron fijados antes de medir y no se cambiarán después de ver los datos.
-- [Protocolo de la sesión con adultos mayores, versión 4](Informes/Protocolo_sesion_adultos_mayores_v4.pdf) (anexo del plan; respecto de la versión 3 solo cambia el umbral a 1,94 Hz) y su [hoja de registro](Informes/Hoja_registro_sesion_v1.pdf). Las versiones 2 y 3 están en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
+- [Protocolo de la sesión con adultos mayores, versión 4.1](Informes/Protocolo_sesion_adultos_mayores_v4.1.pdf) (anexo del plan; respecto de la versión 3 solo cambia el umbral a 1,94 Hz, y la 4.1 corrige una errata de la 4) y su [hoja de registro, versión 2](Informes/Hoja_registro_sesion_v2.pdf). Las versiones anteriores del protocolo y la hoja de registro v1 están en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
 - Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el Comité de Bioética Institucional y el profesor guía lo aprueben.
 - El firmware de la IMU y las aplicaciones de registro y procesamiento están en un repositorio aparte.
 
