@@ -14,7 +14,7 @@ Clasificación del riesgo de caída a partir de la marcha, con datos abiertos (P
 | 1.4 Evaluación y selección del modelo | 10-11 | Tabla comparativa + informe de selección | ✅ Aprobado (06-11-2026), con los análisis complementarios de los notebooks 05b y 05c |
 | 1.5 Artículo metodológico (IEEE) | 12-14 | Borrador del paper | Borrador v9 en español e inglés (03-12-2026), con las 72 personas y fl017 corregido, en revisión del profesor guía |
 
-La revisión del profesor guía, Ángel Custodio (1 de noviembre de 2026), lo que se hizo con cada observación y su carta de aprobación (6 de noviembre de 2026) están en la bitácora.
+La revisión del profesor guía, Angel Custodio (1 de noviembre de 2026), lo que se hizo con cada observación y su carta de aprobación (6 de noviembre de 2026) están en la bitácora.
 
 ## Documentos de avance
 
@@ -201,7 +201,7 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 
 ### Revisión del profesor guía (01-11-2026)
 
-**Resultado:** los avances 1.1 a 1.4 cumplen lo esencial del plan, con observaciones. El repositorio está completo y los notebooks 03 y 05 se reprodujeron en un entorno limpio (XGBoost varió de 0,644 a 0,636 por la versión de la librería).
+**Resultado:** los avances 1.1 a 1.4 cumplen lo esencial del plan, con observaciones. El repositorio está completo y los notebooks 03 y 05 se reprodujeron en un entorno limpio (XGBoost varió de 0,644 a 0,636; ver la nota sobre reproducibilidad más abajo).
 
 **Hallazgos de la revisión**
 - La planilla clínica tiene una columna "6 Months Fall" (66 personas) que, según el profesor, podría permitir evaluar la predicción de caídas futuras.
@@ -235,7 +235,7 @@ La literatura muestra que la marcha permite clasificar el riesgo de caída: el m
 - **Umbral elegido sin mirar la prueba:** sensibilidad 0,78 y especificidad 0,54 (con el umbral del notebook 05: 0,81 y 0,48). Matriz de confusión promedio: de 34 personas que caen, 26,6 detectadas; de 38 que no caen, 17,5 marcadas como riesgo.
 - **Calibración:** puntaje de Brier 0,216, frente a 0,249 de un modelo que siempre predice la proporción de caedores.
 - Se fijaron las versiones en `requirements.txt` (13 paquetes; Python 3.14.6, scikit-learn 1.9.0, XGBoost 3.4.1).
-- **Reproducibilidad de XGBoost:** aun con la misma semilla, su AUC puede variar en unas ±0,01 entre computadores, porque reparte el cálculo entre los núcleos del procesador. En la ejecución independiente del profesor guía (04-12-2026) dio 0,635, frente a 0,643 en el repositorio, sin cambiar ninguna conclusión (sigue bajo Random Forest y sin diferencia significativa). Todas las demás cifras se reprodujeron exactamente.
+- **Reproducibilidad de XGBoost:** su AUC puede variar en unas ±0,01 entre computadores, aun con la misma semilla y un solo hilo de cálculo (`n_jobs=1` en el notebook 03). No pudimos aislar la causa. Ojo: el notebook 05b reescribe `requirements.txt` con las versiones instaladas en el computador donde se ejecuta, así que las versiones válidas para reproducir el artículo son las de este repositorio (scikit-learn 1.9.0, XGBoost 3.4.1, numpy 2.4.6). En la ejecución independiente del profesor guía (04-12-2026) dio 0,635, frente a 0,643 en el repositorio, sin cambiar ninguna conclusión (sigue bajo Random Forest y sin diferencia significativa). Todas las demás cifras se reprodujeron exactamente.
 
 **Correcciones de los informes (03-11-2026)**
 - **1.1 (versión 2):** método de búsqueda (falta completar bases, palabras clave y fechas), cinco estudios experimentales más (Buisseret 2020, Wang 2023, Robles Cruz 2024, Neira Álvarez 2024 y Askhatova 2026), nueva Tabla II con datos, validación y métricas de cada estudio, cifra de caídas en Chile (SABE, Santiago 34,0 %), aclaración de 71 y 73 personas en LTMM, G-STRIDE como base para validación externa, Barry *et al.* en lugar de Bargiotas *et al.* para el TUG y corrección de la promesa de calcular largo de zancada y velocidad.
@@ -367,6 +367,13 @@ El profesor guía observó que excluir a fl017 favorecía el resultado, porque e
 - **Plan, versión 8.2:** la base del metrónomo queda con las cifras del notebook 07 (12 estimaciones, 3 errores gruesos, sesgo −0,036 Hz y límites de −0,082 a 0,010 Hz, sin ICC); la caminata de 1 minuto con cámara exige tramos rectos de al menos 6 s y 24 s en total; el párrafo de la versión 6 se marca como reemplazado; y la 2.1 deja tiempo para programar las funciones nuevas del software.
 - **Protocolo, versión 4.2, y hoja de registro, versión 3:** rangos del TUG sin huecos (normal hasta 10,0 s; riesgo leve a moderado sobre 10,0 y hasta 20,0 s; alto riesgo sobre 20,0 s) y un solo corte de 5 s para la estación unipodal; el kinesiólogo confirma el orden y los descansos.
 
+### Revisión del 07-12-2026 (artículo v9.2, plan v8.2, protocolo v4.2 y hoja de registro v3)
+
+- **Artículo, versión 9.3:** aprobado en contenido. Se corrigió la nota sobre XGBoost (en métodos, en inglés y en este README): la variación de unas 0,01 entre computadores ocurre aun con la misma semilla y un solo hilo de cálculo, y no se atribuye a los núcleos del procesador. El resumen precisa que fl017 movió el AUC *del modelo seleccionado*. Autor de correspondencia: Angel Custodio. Quedan la revista (la define el profesor guía) y, tras la aprobación final, el DOI de Zenodo.
+- **Plan, versión 8.3:** aprobado. El Comité de Bioética Institucional no revisa proyectos de pregrado sin fondo concursable; la consulta pasó al Comité de Bioética de la Facultad de Medicina (07-12-2026). El mínimo de 24 s de tramos rectos podría no alcanzarse en la caminata de 1 minuto (unos 15 a 20 s esperables): se decide en la 2.1, antes de la 2.2. Los párrafos de cambio de versiones anteriores pasan a un anexo de historial.
+- **Protocolo, versión 4.3, y hoja de registro, versión 4:** la 4.2 y la 3 quedaron aprobadas sin correcciones. Las versiones nuevas solo cambian el comité de ética (Facultad de Medicina), el nombre del profesor guía sin acento y el encabezado de la hoja.
+- **Pendiente:** respuesta del Comité de Bioética de la Facultad de Medicina y del profesor Leónidas Arias (Kinesiología), seguro de accidentes, pruebas de fallas del firmware en el equipo real, decidir el mínimo de 24 s en la 2.1, revista y DOI de Zenodo.
+
 ### Semanas 12-13 · Sub-etapa 1.5: artículo
 
 **Avanzado**
@@ -414,10 +421,10 @@ La bibliografía completa del estado del arte (34 fuentes) está en el documento
 
 ## Etapa 2: validación de la cámara contra una IMU (en preparación)
 
-- [Plan detallado de la Etapa 2, versión 8.2](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v8.2.pdf) (04-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más su revisión del protocolo del piloto del 02-12 (versión 7), las cifras con fl017 corregido (versión 8) y su revisión del 04-12 (versión 8.2: cifras del notebook 07, mínimo de tramos rectos y tiempo para programar). Las versiones 1 a 8.1 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
+- [Plan detallado de la Etapa 2, versión 8.3](Informes/Plan_detallado_Etapa2_Proyecto1_Diego_Bustos_v8.3.pdf) (07-12-2026): la versión 5, aprobada por el profesor guía con los ajustes de su revisión del 30-11, más su revisión del protocolo del piloto del 02-12 (versión 7), las cifras con fl017 corregido (versión 8) su revisión del 04-12 (versión 8.2: cifras del notebook 07, mínimo de tramos rectos y tiempo para programar) y su revisión del 07-12 (versión 8.3: comité de ética, decisión pendiente sobre el mínimo de 24 s e historial de cambios en un anexo). Las versiones 1 a 8.2 están en [`Informes/Versiones_anteriores_plan_Etapa2/`](Informes/Versiones_anteriores_plan_Etapa2/).
   Los criterios de concordancia (sección 4) quedaron fijados antes de medir y no se cambiarán después de ver los datos.
-- [Protocolo de la sesión con adultos mayores, versión 4.2](Informes/Protocolo_sesion_adultos_mayores_v4.2.pdf) (anexo del plan; umbral de 1,94 Hz, rangos del TUG y de la estación unipodal sin huecos) y su [hoja de registro, versión 3](Informes/Hoja_registro_sesion_v3.pdf). Las versiones anteriores del protocolo y de la hoja de registro están en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
-- Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el Comité de Bioética Institucional y el profesor guía lo aprueben.
+- [Protocolo de la sesión con adultos mayores, versión 4.3](Informes/Protocolo_sesion_adultos_mayores_v4.3.pdf) (anexo del plan; umbral de 1,94 Hz, rangos del TUG y de la estación unipodal sin huecos) y su [hoja de registro, versión 4](Informes/Hoja_registro_sesion_v4.pdf). Las versiones anteriores del protocolo y de la hoja de registro están en [`Informes/Versiones_anteriores_protocolo`](Informes/Versiones_anteriores_protocolo).
+- Todavía no se ha medido a ninguna persona: las grabaciones empiezan cuando el comité de ética (consulta en el Comité de Bioética de la Facultad de Medicina) y el profesor guía lo aprueben.
 - El firmware de la IMU y las aplicaciones de registro y procesamiento están en un repositorio aparte.
 
 ### Software de la Etapa 2
