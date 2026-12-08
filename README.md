@@ -443,6 +443,11 @@ Las versiones compiladas (ejecutable de Windows, APK y firmware) están en
 repositorio porque cambian con frecuencia y se compilan y prueban solos en cada cambio, sin tocar los
 resultados de la Etapa 1.
 
+Para usar el sistema o retomarlo más adelante está el
+[manual de uso](https://github.com/diegobustos-code/imu-marcha-app/blob/main/docs/MANUAL.md)
+([PDF](https://github.com/diegobustos-code/imu-marcha-app/blob/main/docs/Manual_IMU_Marcha.pdf)): instalación, grabación
+de una sesión paso a paso, procesamiento, concordancia, problemas comunes y cómo modificar el firmware y las apps.
+
 ## Uso de inteligencia artificial
 
 Los notebooks y el código de este proyecto los escribió Claude (Anthropic) a partir de mis indicaciones, y
