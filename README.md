@@ -434,9 +434,9 @@ El firmware de la IMU y las aplicaciones de registro y procesamiento están en u
 
 | Componente | Qué hace |
 |---|---|
-| Firmware (`firmware/imu_marcha`) | IMU lumbar a 100 Hz para M5StickS3, M5StickC Plus2 o ESP32 + MPU-6050: envío por WiFi, control remoto y respaldo en la memoria interna. |
-| App de Windows (`windows`) | Registro con control de inicio y término, sincronización de relojes, recuperación ante fallas, procesamiento del video con MediaPipe y concordancia (Bland-Altman e ICC) con los criterios del plan. |
-| App Android (`android`) | Prueba de compatibilidad del celular, celular como IMU de respaldo y receptor de la IMU en terreno. |
+| Firmware (`firmware/imu_marcha`, versión 2.4) | IMU lumbar a 100 Hz para M5StickS3, M5StickC Plus2 o ESP32 + MPU-6050: envío por WiFi, control remoto, respaldo en la memoria interna y pitidos de inicio y término. |
+| App de Windows (`windows`) | Registro con control de inicio y término (también con el botón de la IMU, con un pitido para partir y otro al terminar, para hacer las pruebas sin ayudante), largo del recorrido y posición al partir (de pie, o sentado en el TUG y el 5xSTS), sincronización de relojes, recuperación ante fallas, procesamiento del video con MediaPipe y concordancia (Bland-Altman e ICC) con los criterios del plan. |
+| App Android (`android`) | Prueba de compatibilidad del celular, celular como IMU de respaldo, cámara y receptor de la IMU en terreno (con largo del recorrido y posición al partir). |
 
 Las versiones compiladas (ejecutable de Windows, APK y firmware) están en
 [Releases](https://github.com/diegobustos-code/imu-marcha-app/releases/latest). Se separaron en otro
